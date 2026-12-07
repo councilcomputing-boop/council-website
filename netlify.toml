@@ -1,2 +1,9 @@
 [build]
-  publish = "."
+  # Copy just the site files into dist and publish that, so node_modules and the
+  # function source (netlify/functions) are never served as web pages.
+  # Adding a new kind of file at the top level? Add its pattern here too.
+  command = "rm -rf dist && mkdir dist && cp -r *.html *.css *.js *.svg images dist/"
+  publish = "dist"
+
+[functions]
+  node_bundler = "esbuild"

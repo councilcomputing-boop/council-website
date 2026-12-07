@@ -9,7 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="/crest.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,560&family=Cormorant+Garamond:wght@600;700&display=swap">
 <style>
 /* Council Computing homepage, Daylight theme. Light, clean surfaces; the page proves the pitch by running software: particles that become products, code that builds a UI, and six live mini apps. */
 :root {
@@ -160,80 +160,103 @@ section.sec > .wrap { padding-block: clamp(60px, 8vw, 110px); }
 .tile a.out { color: var(--sky); font-size: 14px; text-decoration: none; font-weight: 500; justify-self: start; }
 .tile a.out:hover { text-decoration: underline; }
 
-/* mini: BondDesk */
-.browser { position: absolute; inset: 18px 18px -10px; background: #F6F4EF; color: #191B26; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
-.browser-bar { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: #E3E0D8; }
-.browser-bar i { width: 8px; height: 8px; border-radius: 50%; background: #C7C3B8; }
-.browser-bar span { margin-left: 8px; font-family: var(--mono); font-size: 10.5px; color: #6A6E80; background: #F6F4EF; padding: 2px 10px; border-radius: 5px; }
-.bd { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; padding: 12px; flex: 1; min-height: 0; }
-.bd > * { min-width: 0; }
-.bd-rows { display: grid; gap: 5px; align-content: start; }
-.bd-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; padding: 7px 9px; border-radius: 7px; background: #ECE9E2; transition: background .4s, box-shadow .4s; white-space: nowrap; }
-.bd-row span:first-child { overflow: hidden; text-overflow: ellipsis; }
-.bd-row.hot { background: #FFF; box-shadow: 0 0 0 2px var(--coral); }
-.bd-row .pill { font-size: 10px; padding: 1px 7px; }
-.bd-side { display: grid; gap: 8px; align-content: start; }
-.bd-kpi { background: #ECE9E2; border-radius: 8px; padding: 8px 10px; }
-.bd-kpi small { display: block; font-size: 10px; color: #6A6E80; }
-.bd-kpi b { font-family: var(--display); font-size: 20px; font-weight: 700; }
-.spark { width: 100%; height: 48px; }
-.spark path { fill: none; stroke: var(--coral); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 300; animation: spark 4s ease-in-out infinite; }
-@keyframes spark { 0% { stroke-dashoffset: 300; } 60%, 100% { stroke-dashoffset: 0; } }
+/* Mini apps: each one copies the real product's colors, fonts and layout */
+/* mini: BondDesk (navy shell, colored stat tiles, bond register table) */
+.bdw { position: absolute; inset: 16px 16px -14px; background: #fff; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; font-family: "Segoe UI", system-ui, sans-serif; color: #3c4043; box-shadow: 0 14px 34px -14px rgba(13, 27, 42, .5); }
+.bdw-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: #0d1b2a; color: #fff; font-size: 10px; font-weight: 600; letter-spacing: .07em; }
+.bdw-bar i { width: 7px; height: 7px; border-radius: 50%; background: #3d5068; }
+.bdw-bar span { margin-left: 8px; }
+.bdw-bar img { width: 14px; height: 15px; margin-left: 6px; }
+.bdw-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px 12px 8px; }
+.bdw-kpi { border: 1px solid #e8eaed; border-left: 3px solid var(--k); border-radius: 6px; padding: 4px 8px 5px; min-width: 0; }
+.bdw-kpi small { display: block; font-size: 8.5px; font-weight: 700; letter-spacing: .06em; color: #5f6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bdw-kpi b { font-size: 17px; font-weight: 700; color: #0d1b2a; display: inline-block; transition: transform .3s; }
+.bdw-kpi b.bump { transform: scale(1.25); }
+.bdw-table { margin: 0 12px; border: 1px solid #e8eaed; border-radius: 6px; overflow: hidden; font-size: 10.5px; }
+.bdw-tr { display: grid; grid-template-columns: 1.5fr 1fr 1fr .8fr; gap: 6px; align-items: center; padding: 6px 10px; border-top: 1px solid #f1f3f4; white-space: nowrap; transition: background .4s; }
+.bdw-tr > * { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.bdw-th { border-top: 0; background: #f8f9fa; font-size: 8.5px; font-weight: 700; letter-spacing: .06em; color: #5f6368; }
+.bdw-tr.hot { background: #e3f2fd; }
+.bdp { justify-self: start; font-size: 9.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; }
+.bdp.ok { background: #e8f5e9; color: #2e7d32; } .bdp.pend { background: #fff3e0; color: #e65100; } .bdp.no { background: #ffebee; color: #c62828; }
 
-/* mini: Essay Notebook */
-.doc { position: absolute; inset: 18px 18px -10px; background: #F6F4EF; color: #191B26; border-radius: 10px; padding: 16px 18px; font-family: Georgia, "Times New Roman", serif; font-size: 13px; line-height: 1.65; }
-.doc h4 { margin: 0 0 8px; font: 700 14px var(--body); }
-.doc .typed::after { content: ""; display: inline-block; width: 2px; height: 1em; vertical-align: -0.15em; background: var(--coral); margin-left: 1px; animation: blink 1s steps(1) infinite; }
-.coach { position: absolute; right: 26px; bottom: 26px; max-width: 70%; background: #191B26; color: #F6F4EF; font: 500 12px var(--body); padding: 8px 12px; border-radius: 10px 10px 2px 10px; transition: opacity .4s, transform .4s; }
-.coach.off { opacity: 0; transform: translateY(8px); }
-.coach b { color: var(--gold); font-weight: 600; }
+/* mini: Essay Notebook (cream paper, navy ink, serif headings) */
+.enw { position: absolute; inset: 16px 16px -14px; background: #f7f3ec; border: 1px solid #e6dccb; border-radius: 10px; overflow: hidden; color: #1f2a44; display: flex; flex-direction: column; }
+.enw-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid #e6dccb; font: 600 13px Georgia, serif; }
+.enw-bar span { display: inline-flex; align-items: center; gap: 6px; }
+.enw-bar svg { width: 16px; height: 16px; }
+.enw-bar small { font: 500 10px var(--body); color: #6b7280; }
+.enw-body { padding: 10px 12px; display: grid; gap: 8px; }
+.enw-step { font: 600 10px var(--body); color: #6b7280; letter-spacing: .02em; }
+.enw-card { background: #fff; border: 1px solid #e6dccb; border-radius: 7px; padding: 9px 11px; font: 12.5px/1.6 Georgia, serif; color: #1f2a44; height: 104px; overflow: hidden; }
+.enw-card .typed::after { content: ""; display: inline-block; width: 2px; height: 1em; vertical-align: -0.15em; background: #1f2a44; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+.enw-btns { display: flex; gap: 6px; }
+.enw-btns span { font: 600 10.5px var(--body); padding: 5px 10px; border-radius: 6px; border: 1px solid #d6cbb7; color: #1f2a44; transition: transform .15s, box-shadow .15s; }
+.enw-btns .go { background: #1f2a44; color: #fff; border-color: #1f2a44; }
+.enw-btns .go.press { transform: scale(.92); box-shadow: 0 0 0 4px rgba(31, 42, 68, .18); }
 
-/* mini: phones */
-.phone { position: absolute; left: 50%; top: 18px; width: 170px; height: 300px; margin-left: -85px; background: #F6F4EF; color: #191B26; border-radius: 26px; border: 6px solid #2A2F4A; padding: 22px 12px 12px; display: grid; gap: 8px; align-content: start; }
-.phone::before { content: ""; position: absolute; top: 7px; left: 50%; width: 46px; height: 6px; margin-left: -23px; border-radius: 3px; background: #2A2F4A; }
-.ring-wrap { display: grid; place-items: center; position: relative; }
-.ring { width: 92px; height: 92px; transform: rotate(-90deg); }
-.ring circle { fill: none; stroke-width: 8; }
-.ring .bgc { stroke: #E3E0D8; }
-.ring .fg { stroke: var(--coral); stroke-linecap: round; stroke-dasharray: 226; stroke-dashoffset: 37.7; animation: ring 5s ease-in-out infinite; }
-@keyframes ring { 0% { stroke-dashoffset: 226; } 45%, 100% { stroke-dashoffset: 37.7; } }
-.ring-num { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; line-height: 1.05; }
-.ring-num b { font-family: var(--display); font-size: 24px; display: block; }
-.ring-num small { font-size: 9.5px; color: #6A6E80; }
-.pcard { background: #ECE9E2; border-radius: 9px; padding: 7px 9px; font-size: 11px; display: flex; justify-content: space-between; gap: 6px; }
-.pcard small { color: #6A6E80; }
+/* mini: Project Organizer (navy workspace bar, task board, Prompt In/Out timer) */
+.pow { position: absolute; inset: 16px 16px -14px; background: #f8fafc; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; font-family: -apple-system, "Segoe UI", system-ui, sans-serif; color: #0f172a; box-shadow: 0 14px 34px -14px rgba(15, 23, 42, .45); }
+.pow-bar { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: #0f172a; color: #fff; font-size: 12px; font-weight: 700; }
+.pow-bar .sq { width: 16px; height: 16px; border-radius: 4px; background: #2563eb; }
+.pow-bar .av { margin-left: auto; width: 20px; height: 20px; border-radius: 50%; background: #7c3aed; font-size: 8.5px; display: grid; place-items: center; }
+.pow-card { margin: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 9px; padding: 9px; display: grid; gap: 8px; box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 4px 16px rgba(0, 0, 0, .06); }
+.pow-title { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; }
+.pow-title span { font-size: 9px; font-weight: 600; color: #059669; background: #ecfdf5; padding: 1px 7px; border-radius: 999px; }
+.kanban { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.col { background: #f1f5f9; border-radius: 6px; padding: 5px; display: flex; flex-direction: column; gap: 4px; min-width: 0; min-height: 70px; }
+.col h5 { margin: 0; font: 700 8px var(--body); letter-spacing: .05em; color: #64748b; text-transform: uppercase; }
+.kc { background: #fff; border: 1px solid #e2e8f0; border-radius: 5px; padding: 4px 6px; font-size: 9.5px; line-height: 1.3; color: #0f172a; }
+.pow-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 7px; font-size: 10px; }
+.pow-foot .on { color: #059669; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+.pow-foot .on i { width: 6px; height: 6px; border-radius: 50%; background: #059669; box-shadow: 0 0 0 3px #d1fae5; }
+.pow-foot b { background: #0f172a; color: #fff; font-size: 9.5px; padding: 4px 10px; border-radius: 999px; }
 
-/* mini: CountDracula */
-.felt { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #1F4A3A, #0F2A22 75%); }
-.felt .deck { position: absolute; right: 18px; top: 18px; width: 46px; height: 64px; border-radius: 6px; background: repeating-linear-gradient(45deg, #6B1E2A 0 4px, #4D1420 4px 8px); border: 2px solid #F6F4EF; box-shadow: 3px 3px 0 #0A1A14, 6px 6px 0 #0A1A14; }
-.hand { position: absolute; left: 18px; right: 80px; top: 70px; height: 90px; }
-.pc { position: absolute; top: 0; width: 56px; height: 80px; border-radius: 7px; background: #F6F4EF; color: #191B26; font: 700 18px var(--display); display: grid; place-items: center; box-shadow: 0 6px 14px rgba(0, 0, 0, .35); animation: deal .45s cubic-bezier(.3, 1.2, .5, 1) both; }
-.pc.red { color: #C2272D; }
-.pc small { position: absolute; top: 4px; left: 6px; font-size: 11px; }
-@keyframes deal { from { transform: translate(var(--fx, 200px), -70px) rotate(25deg); opacity: 0; } }
-.count { position: absolute; left: 18px; right: 18px; bottom: 16px; display: flex; gap: 10px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; color: #CFE6DA; }
-.count span { background: rgba(0, 0, 0, .3); padding: 5px 10px; border-radius: 6px; }
-.count b { color: var(--gold); font-weight: 500; }
-.dealer { position: absolute; left: 18px; top: 18px; font: 500 12px var(--body); color: #CFE6DA; max-width: 60%; font-style: italic; }
+/* mini: CountDracula (maroon + parchment + gold serif, real Hi-Lo speed drill) */
+.cdw { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, #3b1219, #120709 70%); color: #f7efd9; padding: 14px; display: grid; grid-template-rows: auto 1fr; gap: 10px; }
+.cdw-head { display: flex; align-items: center; gap: 8px; }
+.cdw-head img { width: 30px; height: 30px; }
+.cdw-name { font: 700 17px/1 "Cormorant Garamond", Georgia, serif; }
+.cdw-name em { font-style: normal; color: #c8a94b; }
+.cdw-name small { display: block; font: italic 600 10px "Cormorant Garamond", Georgia, serif; color: rgba(247, 239, 217, .55); margin-top: 2px; }
+.cdw-drops { margin-left: auto; border: 1px solid #a01020; color: #f7efd9; font: 700 12px "Cormorant Garamond", Georgia, serif; padding: 3px 9px; border-radius: 999px; display: inline-flex; gap: 5px; align-items: center; }
+.cdw-drops i { width: 7px; height: 9px; background: #e0184f; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; }
+.cdw-main { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-height: 0; }
+.cdw-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; }
+.cdw-tile { background: #f7efd9; color: #241a15; border-radius: 8px; padding: 6px 4px; text-align: center; font: 600 9.5px var(--body); transition: transform .25s, box-shadow .25s; }
+.cdw-tile small { display: block; font-weight: 400; font-size: 8px; color: #5c4b3f; }
+.cdw-tile.on { transform: translateY(-2px); box-shadow: 0 0 0 2px #c8a94b; }
+.cdw-drill { background: #1e0a0f; border: 1px solid rgba(200, 169, 75, .25); border-radius: 10px; display: grid; place-items: center; align-content: center; gap: 6px; padding: 6px; }
+.cdw-drill h6 { margin: 0; font: 700 9px var(--body); letter-spacing: .14em; color: #c8a94b; }
+.cdw-card { width: 54px; height: 76px; border-radius: 7px; background: #fbf7ea; color: #241a15; font: 700 22px "Cormorant Garamond", Georgia, serif; display: grid; place-items: center; position: relative; box-shadow: 0 6px 14px rgba(0, 0, 0, .45); }
+.cdw-card.red { color: #a01020; }
+.cdw-card small { position: absolute; top: 3px; left: 5px; font-size: 12px; }
+.cdw-card.flip { animation: cdflip .35s ease; }
+@keyframes cdflip { from { transform: rotateY(90deg); } }
+.cdw-count { font: 500 10.5px var(--mono); color: #eee0b0; }
+.cdw-count b { color: #c8a94b; font-weight: 500; }
 
-/* mini: Project Organizer */
-.kanban { position: absolute; inset: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.col { background: color-mix(in srgb, var(--panel) 70%, var(--bg)); border: 1px solid var(--line); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.col h5 { margin: 0 0 2px; font: 500 11px var(--mono); letter-spacing: .04em; color: var(--muted); display: flex; align-items: center; gap: 6px; text-transform: uppercase; }
-.col h5 i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
-.kc { background: #F6F4EF; color: #191B26; border-radius: 7px; padding: 7px 8px; font-size: 11.5px; font-weight: 500; line-height: 1.3; }
-.kc small { display: block; font-weight: 400; color: #6A6E80; font-size: 10px; margin-top: 2px; }
-
-/* mini: Launchpad */
-.lp { position: absolute; inset: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.lp-t { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
-.lp-t .thumb { flex: 1; min-height: 50px; position: relative; overflow: hidden; }
-.lp-t .thumb::after { content: ""; position: absolute; inset: 30% 18% -20%; border-radius: 6px 6px 0 0; background: rgba(255, 255, 255, .55); }
-.lp-t footer { display: flex; justify-content: space-between; gap: 6px; align-items: center; padding: 6px 8px; font-size: 11px; }
-.lp-t footer span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.vote { font-family: var(--mono); color: var(--muted); display: inline-flex; gap: 3px; align-items: center; flex: none; }
-.vote.bump { animation: bump .5s ease; color: var(--coral); }
-@keyframes bump { 30% { transform: scale(1.35); } }
+/* mini: Pray For Them (cream phone, gold streak, Fraunces italic) */
+.pfw { position: absolute; left: 50%; top: 14px; width: 236px; margin-left: -118px; height: 300px; background: #f5efe2; border: 7px solid #262320; border-radius: 30px; padding: 22px 12px 12px; display: grid; gap: 8px; align-content: start; color: #262320; font-family: "Instrument Sans", var(--body); box-shadow: 0 18px 40px -18px rgba(38, 35, 32, .6); }
+.pfw::before { content: ""; position: absolute; top: 7px; left: 50%; width: 60px; height: 11px; margin-left: -30px; border-radius: 6px; background: #262320; }
+.pfw-head { display: flex; align-items: center; gap: 7px; font: italic 560 19px/1 Fraunces, Georgia, serif; }
+.pfw-head i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(38, 35, 32, .15); background: #faf6ec; flex: none; }
+.pfw-head i:last-child { margin-left: auto; }
+.pfw-streak { display: flex; align-items: center; gap: 8px; background: #faf6ec; border: 1px solid rgba(38, 35, 32, .1); border-radius: 12px; padding: 8px; }
+.pfw-flame { width: 30px; height: 30px; border-radius: 50%; background: #b8863c; display: grid; place-items: center; flex: none; }
+.pfw-flame svg { width: 13px; height: 13px; }
+.pfw-num { font: 600 20px/1 Fraunces, Georgia, serif; }
+.pfw-num small { display: block; font: 500 8px var(--body); color: #746f63; }
+.pfw-days { display: flex; gap: 3px; margin-left: auto; }
+.pfw-days span { display: grid; justify-items: center; gap: 2px; font-size: 7px; color: #746f63; font-weight: 600; }
+.pfw-days i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #ede4d1; transition: background .3s, border-color .3s; }
+.pfw-days i.done { background: #b8863c; border-color: #b8863c; }
+.pfw-days i.today { border-color: #8f6527; }
+.pfw-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pfw-stat { background: #faf6ec; border: 1px solid rgba(38, 35, 32, .1); border-radius: 10px; padding: 6px 8px; }
+.pfw-stat i { display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--d); margin-bottom: 3px; }
+.pfw-stat b { font: 600 17px/1 Fraunces, Georgia, serif; }
+.pfw-stat small { display: block; font-size: 7.5px; letter-spacing: .06em; color: #746f63; font-weight: 600; margin-top: 2px; }
 
 /* Process */
 .track { position: relative; height: 2px; background: var(--line-2); margin: 10px 0 34px; border-radius: 2px; overflow: hidden; }
@@ -258,14 +281,11 @@ section.sec > .wrap { padding-block: clamp(60px, 8vw, 110px); }
 .svc:hover .spin { animation: spin 2.4s linear infinite; transform-origin: 20px 20px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* Founders: trading cards, styled in showcase.css */
+
 /* Contact */
 .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
 .contact > * { min-width: 0; }
-.team { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
-.person { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); display: grid; gap: 10px; min-width: 0; }
-.avatar { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font: 700 16px var(--display); color: var(--bg); }
-.person b { display: block; }
-.person span { color: var(--muted); font-size: 14px; }
 .reach { display: grid; gap: 0; margin-top: 22px; }
 .reach-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
 .reach-row div { min-width: 0; }
@@ -308,17 +328,19 @@ h1, h2 { letter-spacing: -0.035em; }
 
 @media (max-width: 960px) {
   .hero .wrap, .build, .contact, .sec-head { grid-template-columns: 1fr; }
+  .founders { grid-template-columns: 1fr; }
   .bento { grid-template-columns: 1fr 1fr; }
   .tile, .tile.w3, .tile.w4 { grid-column: span 2; }
   .services { grid-template-columns: 1fr 1fr; }
   .nav a { display: none; }
 }
 @media (max-width: 640px) {
-  .steps, .services, .row2, .team { grid-template-columns: 1fr; }
+  .steps, .services, .row2, .founders { grid-template-columns: 1fr; }
   .bento { grid-template-columns: 1fr; }
   .tile, .tile.w3, .tile.w4 { grid-column: span 1; }
-  .bd { grid-template-columns: 1fr; }
-  .bd-side { display: none; }
+  .bdw-kpis { grid-template-columns: repeat(2, 1fr); }
+  .bdw-tr { grid-template-columns: 1.5fr 1fr; }
+  .bdw-tr > :nth-child(2), .bdw-tr > :nth-child(4) { display: none; }
   .cmd-btn .txt { display: none; }
   .code { font-size: 12px; }
   .code .ln::before { width: 32px; padding-right: 10px; }
@@ -329,8 +351,15 @@ h1, h2 { letter-spacing: -0.035em; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 </style>
+<link rel="stylesheet" href="gimmicks.css">
+<link rel="stylesheet" href="showcase.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gear" viewBox="0 0 24 24"><path fill="currentColor" d="M10.3 2h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 2.9-2 1.7c.1.6.1 1.3 0 1.9l2 1.7-1.7 2.9-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.7-2.9 2-1.7a6 6 0 0 1 0-1.9l-2-1.7 1.7-2.9 2.5.9c.5-.4 1.1-.7 1.7-.9zM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path fill="currentColor" d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zm12 1.5h1.5a2.5 2.5 0 0 1 0 5H16v-1.8h1.5a.7.7 0 0 0 0-1.4H16zM7 3.5c.8.8.8 1.7 0 2.5M10 3c.8.8.8 1.7 0 2.5M13 3.5c.8.8.8 1.7 0 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.8z"/></symbol>
+</svg>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Council Computing home">
@@ -341,6 +370,7 @@ h1, h2 { letter-spacing: -0.035em; }
       <a href="#build">Build</a>
       <a href="#work">Work</a>
       <a href="#process">Process</a>
+      <a href="#team">Team</a>
       <a href="#quote">Contact</a>
       <button type="button" class="cmd-btn" id="cmd-open" aria-label="Open command menu"><span class="txt">Jump to</span><kbd>Ctrl K</kbd></button>
     </nav>
@@ -348,12 +378,19 @@ h1, h2 { letter-spacing: -0.035em; }
 </header>
 
 <main id="top">
+  <section class="swarm" id="swarm-band" aria-label="Animation: a few hundred mouse cursors build a website together, then spell Council Computing">
+    <canvas id="swarm" aria-hidden="true"></canvas>
+    <div class="swarm-ui">
+      <span class="swarm-count" id="swarm-count">Hiring cursors...</span>
+      <button type="button" class="swarm-btn" id="swarm-replay">Build it again <span aria-hidden="true">&#8635;</span></button>
+    </div>
+  </section>
   <section class="hero">
     <div class="wrap">
       <div>
         <p class="label"><b>&#9679;</b>&nbsp; Custom software &middot; Built your way</p>
         <h1>We build the software your business <span class="squig">runs on.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 30 2, 50 20, 78 10 S 130 2, 158 12 S 190 8, 197 6"/></svg></span></h1>
-        <p class="lede">Council Computing builds custom tools for businesses that have outgrown spreadsheets and off-the-shelf apps. Web apps, dashboards, mobile apps and automations, shaped around how your team works. When we deliver, the code is yours.</p>
+        <p class="lede">Council Computing builds custom tools for businesses that have outgrown spreadsheets and off-the-shelf apps. Web apps, dashboards, mobile apps and automations, shaped around how your team works. Custom builds are yours to keep, and our own apps are ready to use on a monthly plan.</p>
         <div class="cta">
           <a class="btn" href="#quote">Get a free quote <span aria-hidden="true">&rarr;</span></a>
           <a class="btn ghost" href="#build">Watch us build</a>
@@ -361,14 +398,14 @@ h1, h2 { letter-spacing: -0.035em; }
         <div class="hero-meta">
           <span class="chip"><i></i>Taking new projects</span>
           <span class="chip">Replies in 1 business day</span>
-          <span class="chip">No monthly license</span>
+          <span class="chip">Custom code you own</span>
         </div>
       </div>
       <div class="stage">
         <div class="canvas-box" id="canvas-box">
           <canvas id="particles" role="img" aria-label="Animated particles that form a spreadsheet, a phone app, a dashboard, code and the Council Computing name"></canvas>
           <span class="corner tl" id="pcount">2,000 particles</span>
-          <span class="corner br">move your cursor through it</span>
+          <span class="corner br" id="pc-hint">move through it &middot; hold to make a black hole</span>
         </div>
         <div class="shape-bar">
           <span class="shape-name" id="shape-name">from <span>a spreadsheet</span></span>
@@ -413,27 +450,22 @@ h1, h2 { letter-spacing: -0.035em; }
   <section class="sec" id="work">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="label">Selected work</span><h2>Six products. Every one of them runs.</h2></div>
+        <div><span class="label">Selected work</span><h2>Five products. Every one of them runs.</h2></div>
         <p>These previews are running right now in your browser. Business tools, everyday apps and projects for students, each built from a plain description of a problem.</p>
       </div>
       <div class="bento">
         <article class="tile w4">
           <div class="mini" aria-hidden="true">
-            <div class="browser">
-              <div class="browser-bar"><i></i><i></i><i></i><span>bonddesk / bonds</span></div>
-              <div class="bd">
-                <div class="bd-rows" id="bd-rows">
-                  <div class="bd-row"><span>Redbud Paving</span><span class="pill go">Active</span></div>
-                  <div class="bd-row"><span>Cimarron Electric</span><span class="pill wait">Renew in 14 d</span></div>
-                  <div class="bd-row"><span>Prairie Roofing</span><span class="pill wait">Renew in 12 d</span></div>
-                  <div class="bd-row"><span>Turner Mechanical</span><span class="pill late">Expired</span></div>
-                  <div class="bd-row"><span>Osage Site Works</span><span class="pill go">Active</span></div>
-                </div>
-                <div class="bd-side">
-                  <div class="bd-kpi"><small>Bond volume</small><b>$1.68M</b></div>
-                  <div class="bd-kpi"><small>Needs attention</small><b>3</b></div>
-                  <svg class="spark" viewBox="0 0 120 48" preserveAspectRatio="none"><path d="M2 40 L18 34 L32 36 L46 24 L60 28 L74 16 L88 20 L102 8 L118 10"/></svg>
-                </div>
+            <div class="bdw">
+              <div class="bdw-bar"><i></i><i></i><i></i><span>BONDDESK &mdash; BOND REGISTER</span></div>
+              <div class="bdw-kpis">
+                <div class="bdw-kpi" style="--k:#1565c0"><small>BID BONDS</small><b id="bd-bid">42</b></div>
+                <div class="bdw-kpi" style="--k:#2e7d32"><small>APPROVED</small><b id="bd-ok">118</b></div>
+                <div class="bdw-kpi" style="--k:#e65100"><small>PENDING</small><b id="bd-pend">9</b></div>
+                <div class="bdw-kpi" style="--k:#c62828"><small>NOT APPROVED</small><b id="bd-no">2</b></div>
+              </div>
+              <div class="bdw-table" id="bd-table">
+                <div class="bdw-tr bdw-th"><span>PRINCIPAL</span><span>BOND TYPE</span><span>STATUS</span><span>AMOUNT</span></div>
               </div>
             </div>
           </div>
@@ -446,8 +478,14 @@ h1, h2 { letter-spacing: -0.035em; }
 
         <article class="tile">
           <div class="mini" aria-hidden="true">
-            <div class="doc"><h4>The Dust Bowl and Oklahoma</h4><span class="typed" id="essay"></span></div>
-            <div class="coach off" id="coach"><b>Coach:</b> That sounds like you. Add a detail from the interview.</div>
+            <div class="enw">
+              <div class="enw-bar"><span><svg viewBox="0 0 24 24" fill="none" stroke="#1f2a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg>Essay Notebook</span><small>The Dust Bowl</small></div>
+              <div class="enw-body">
+                <div class="enw-step" id="en-step">Paragraph 2 of 5</div>
+                <div class="enw-card"><span class="typed" id="essay"></span></div>
+                <div class="enw-btns"><span class="go" id="en-approve">Approve</span><span>Edit</span><span>Different take</span></div>
+              </div>
+            </div>
           </div>
           <div class="tile-body">
             <div class="tile-top"><h3>Essay Notebook</h3><span class="tag">AI web app</span></div>
@@ -457,12 +495,19 @@ h1, h2 { letter-spacing: -0.035em; }
           </div>
         </article>
 
-        <article class="tile w3">
+        <article class="tile">
           <div class="mini" aria-hidden="true">
-            <div class="kanban" id="kanban">
-              <div class="col"><h5><i style="background:var(--sky)"></i>Idea</h5><div class="kc">Investor list<small>Cooper</small></div><div class="kc">Demo video<small>Hayes</small></div></div>
-              <div class="col"><h5><i style="background:var(--gold)"></i>Working on it</h5><div class="kc">Pitch deck<small>Cooper</small></div></div>
-              <div class="col"><h5><i style="background:var(--mint)"></i>Published</h5><div class="kc">Landing page<small>Hayes</small></div></div>
+            <div class="pow">
+              <div class="pow-bar"><span class="sq"></span>Acme Startup Co.<span class="av">JD</span></div>
+              <div class="pow-card">
+                <div class="pow-title">Onboarding Flow Redesign<span>Active</span></div>
+                <div class="kanban" id="kanban">
+                  <div class="col"><h5>To do</h5><div class="kc">Draft wireframes</div><div class="kc">Investor list</div></div>
+                  <div class="col"><h5>Doing</h5><div class="kc">User interviews</div></div>
+                  <div class="col"><h5>Done</h5><div class="kc">Kickoff notes</div></div>
+                </div>
+                <div class="pow-foot"><span class="on"><i></i><span>Prompted in &middot; <span id="po-min">41</span>m</span></span><b>Prompt Out</b></div>
+              </div>
             </div>
           </div>
           <div class="tile-body">
@@ -472,17 +517,29 @@ h1, h2 { letter-spacing: -0.035em; }
           </div>
         </article>
 
-        <article class="tile w3">
+        <article class="tile">
           <div class="mini" aria-hidden="true">
-            <div class="felt">
-              <p class="dealer" id="dealer">"Keep your count, mortal."</p>
-              <div class="deck"></div>
-              <div class="hand" id="hand"></div>
-              <div class="count"><span>Running <b id="rc">0</b></span><span>True <b id="tc">0.0</b></span><span>Cards <b id="cards">0</b></span></div>
+            <div class="cdw">
+              <div class="cdw-head"><img src="images/count-dracula-badge.png" alt=""><div class="cdw-name">Count<em>Dracula</em><small>He never loses count &middot; Hi-Lo System</small></div><span class="cdw-drops"><i></i><span id="cd-drops">12,450</span></span></div>
+              <div class="cdw-main">
+                <div class="cdw-tiles" id="cd-tiles">
+                  <div class="cdw-tile">Manual<small>Count a real deck</small></div>
+                  <div class="cdw-tile">Classic<small>Peek allowed</small></div>
+                  <div class="cdw-tile">Quiz<small>Count stays hidden</small></div>
+                  <div class="cdw-tile">Deck Math<small>Running &rarr; true</small></div>
+                  <div class="cdw-tile on">Speed Drill<small>Beat the clock</small></div>
+                  <div class="cdw-tile">Rules<small>Learn Hi-Lo</small></div>
+                </div>
+                <div class="cdw-drill">
+                  <h6>SPEED DRILL</h6>
+                  <div class="cdw-card" id="cd-card"><small>K</small>&spades;</div>
+                  <div class="cdw-count">Running <b id="rc">0</b> &middot; <b id="cards">0</b>/52</div>
+                </div>
+              </div>
             </div>
           </div>
           <div class="tile-body">
-            <div class="tile-top"><h3>CountDracula</h3><span class="tag">PWA</span></div>
+            <div class="tile-top"><h3>CountDracula</h3><span class="tag">Mobile app</span></div>
             <p>A gothic Hi-Lo card counting trainer with five drill modes, a true-count calculator and a dealer with three centuries at the table. The count above is real.</p>
             <a class="out" href="count-dracula.html">View project &rarr;</a>
           </div>
@@ -490,31 +547,25 @@ h1, h2 { letter-spacing: -0.035em; }
 
         <article class="tile">
           <div class="mini" aria-hidden="true">
-            <div class="phone">
-              <div class="ring-wrap">
-                <svg class="ring" viewBox="0 0 92 92"><circle class="bgc" cx="46" cy="46" r="36"/><circle class="fg" cx="46" cy="46" r="36"/></svg>
-                <div class="ring-num"><div><b>26</b><small>day streak</small></div></div>
+            <div class="pfw">
+              <div class="pfw-head"><i></i>Prayer<i></i></div>
+              <div class="pfw-streak">
+                <span class="pfw-flame"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-3 1.5-4.5 2.5-6 .5 2 1.5 3 2.5 3 0-3-1-5 0-8z"/></svg></span>
+                <div class="pfw-num"><span id="pf-streak">3</span><small>day streak</small></div>
+                <div class="pfw-days" id="pf-days"></div>
               </div>
-              <div class="pcard"><span>Mom</span><small>Surgery recovery</small></div>
-              <div class="pcard"><span>Jake</span><small>New job</small></div>
-              <div class="pcard"><span>Small group</span><small>Thursday</small></div>
+              <div class="pfw-stats">
+                <div class="pfw-stat" style="--d:#b8863c"><i></i><b id="pf-today">0</b><small>PRAYED TODAY</small></div>
+                <div class="pfw-stat" style="--d:#b5603c"><i></i><b>4</b><small>ACTIVE REQUESTS</small></div>
+                <div class="pfw-stat" style="--d:#6f8a5e"><i></i><b id="pf-ans">1</b><small>ANSWERED</small></div>
+                <div class="pfw-stat" style="--d:#5c7a99"><i></i><b>6</b><small>VERSES SAVED</small></div>
+              </div>
             </div>
           </div>
           <div class="tile-body">
-            <div class="tile-top"><h3>Pray For Them</h3><span class="tag">PWA</span></div>
+            <div class="tile-top"><h3>Pray For Them</h3><span class="tag">Mobile app</span></div>
             <p>Prayer requests, daily streaks and profiles for everyone you pray for. Works on any phone without an app store.</p>
             <a class="out" href="prayer-profiles.html">View project &rarr;</a>
-          </div>
-        </article>
-
-        <article class="tile w4">
-          <div class="mini" aria-hidden="true">
-            <div class="lp" id="lp"></div>
-          </div>
-          <div class="tile-body">
-            <div class="tile-top"><h3>Launchpad</h3><span class="tag soon">Launching soon</span></div>
-            <p>A free showcase where students and young founders post websites, apps, games and startups, with a gallery, upvotes and moderated submissions.</p>
-            <a class="out" href="launchpad.html">View project &rarr;</a>
           </div>
         </article>
       </div>
@@ -531,7 +582,40 @@ h1, h2 { letter-spacing: -0.035em; }
       <div class="steps">
         <div class="step"><span class="n">Step 1</span><h3>Tell us what you need</h3><p>Fill out the quote form with a plain description of what isn't working and what you wish you had. You don't need a spec.</p></div>
         <div class="step"><span class="n">Step 2</span><h3>We scope and build it</h3><p>We scope the project, agree on a price and get to work. You see progress along the way, with no surprises and no scope creep.</p></div>
-        <div class="step"><span class="n">Step 3</span><h3>You own it</h3><p>When we deliver, the code is yours outright. There's no monthly license and no vendor lock-in.</p></div>
+        <div class="step"><span class="n">Step 3</span><h3>You own it</h3><p>When we deliver a custom build, the code is yours outright. No license fees and no vendor lock-in.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="ways">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">Two ways to work with us</span><h2>Build something new, or start today with one of ours.</h2></div>
+        <p>Some problems need software built around your business. Others are already solved by an app we make and run ourselves.</p>
+      </div>
+      <div class="ways">
+        <article class="way">
+          <span class="way-tag">Custom build</span>
+          <h3>Software built for you</h3>
+          <p class="way-price">One project, one price</p>
+          <ul>
+            <li>We scope it with you and agree on the price up front</li>
+            <li>Built around how your team actually works</li>
+            <li>When we deliver, the code is yours outright</li>
+          </ul>
+          <a class="btn" href="#quote">Get a free quote <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        <article class="way alt">
+          <span class="way-tag">Our products</span>
+          <h3>Apps we make and run</h3>
+          <p class="way-price">Monthly subscription</p>
+          <ul>
+            <li>Ready the day you sign up, nothing to build</li>
+            <li>We host it, maintain it and keep improving it</li>
+            <li>Like Essay Notebook, our AI writing coach for students</li>
+          </ul>
+          <a class="btn ghost" href="https://essaynotebook.com" target="_blank" rel="noopener">See Essay Notebook <span aria-hidden="true">&#8599;</span></a>
+        </article>
       </div>
     </div>
   </section>
@@ -545,7 +629,101 @@ h1, h2 { letter-spacing: -0.035em; }
         <div class="svc"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="32" height="26" rx="4" stroke="var(--sky)"/><path d="M4 14h32" stroke="var(--sky)"/><path d="M11 21l-3 3 3 3M19 21l3 3-3 3" stroke="var(--coral)"/></svg><h3>Web applications</h3><p>Custom web apps that replace spreadsheets, manual processes and off-the-shelf tools that almost fit.</p></div>
         <div class="svc"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33V20M15 33V12M23 33V24M31 33V7" stroke="var(--gold)"/><path d="M4 35h32" stroke="var(--muted)"/></svg><h3>Internal tools and dashboards</h3><p>Reporting and internal systems built for how your team actually works, not how a vendor assumes it does.</p></div>
         <div class="svc"><svg viewBox="0 0 40 40" aria-hidden="true"><g class="spin"><circle cx="20" cy="20" r="6" stroke="var(--mint)"/><path d="M20 6v5M20 29v5M6 20h5M29 20h5M10 10l3.5 3.5M26.5 26.5L30 30M10 30l3.5-3.5M26.5 13.5L30 10" stroke="var(--mint)"/></g></svg><h3>Integrations and automation</h3><p>Connect the tools you already use, automate repetitive work and stop copying data between systems by hand.</p></div>
-        <div class="svc"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="4" width="16" height="32" rx="4" stroke="var(--violet)"/><path d="M18 31h4" stroke="var(--coral)"/></svg><h3>Mobile and PWA</h3><p>Lightweight apps for teams in the field. They work on any device, with no app store install.</p></div>
+        <div class="svc"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="4" width="16" height="32" rx="4" stroke="var(--violet)"/><path d="M18 31h4" stroke="var(--coral)"/></svg><h3>Mobile apps</h3><p>Lightweight apps for teams in the field. They work on any device, with no app store install.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="terminal">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">For the curious</span><h2>Go ahead, type something.</h2></div>
+        <p>A working terminal, right on the page. Try <code>help</code>, <code>theme grape</code>, <code>deploy</code> or <code>hal</code> to talk to our AI.</p>
+      </div>
+      <div class="term" id="term">
+        <div class="term-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>guest@council: ~</span></div>
+        <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
+        <form class="term-line" id="term-form" autocomplete="off">
+          <label for="term-in">guest@council:~$</label>
+          <input id="term-in" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Terminal command">
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">The council</span><h2>Two founders. Collect them both.</h2></div>
+        <p>Move your mouse over a card to catch the foil. Click it to flip it over. No booster packs required.</p>
+      </div>
+      <div class="founders">
+        <article class="fcard tcard" data-founder="hayes" data-initials="HM" style="--fc:#2B54FF;--fc2:#7A4DFF">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="tc-frame">
+                <div class="tc-head">
+                  <span class="tc-stage">CEO &middot; Co-founder</span>
+                  <h3 class="tc-name">Hayes McNeill</h3>
+                  <span class="tc-hp"><small>HP</small>220</span>
+                  <span class="tc-type" title="Builder type"><svg><use href="#i-gear"/></svg></span>
+                </div>
+                <div class="fc-art"><canvas aria-hidden="true"></canvas><span class="fc-initials" aria-hidden="true">HM</span><span class="fc-hint">hover to scatter</span></div>
+                <p class="tc-strip">Builder type &middot; Lv. 99 &middot; Runs on snacks</p>
+                <div class="tc-ability"><span class="tc-ab">Ability</span><b>Ship It</b><p>Once per deadline, ship the app anyway. It works on the first try. Usually.</p></div>
+                <div class="tc-move"><span class="tc-cost"><svg><use href="#i-gear"/></svg><svg><use href="#i-gear"/></svg></span><b>Refactor</b><span class="tc-dmg">60</span><p>Flip a coin. Heads: the code gets cleaner. Tails: also cleaner, it just takes longer.</p></div>
+                <div class="tc-move"><span class="tc-cost"><svg><use href="#i-gear"/></svg><svg><use href="#i-cup"/></svg><svg><use href="#i-cup"/></svg></span><b>Debug at 2 AM</b><span class="tc-dmg">120</span><p>Discard one snack. Find the bug that was never there.</p></div>
+                <div class="tc-wrr"><div><small>weakness</small>Meetings &times;2</div><div><small>resistance</small>Bugs &minus;30</div><div><small>retreat</small><span class="tc-cost"><svg><use href="#i-cup"/></svg><svg><use href="#i-cup"/></svg></span></div></div>
+                <p class="tc-flavor fc-bio">Has built bond software for insurance agents and a vampire that teaches card counting. Nobody asked why.</p>
+                <div class="tc-foot"><span>Illus. Council Computing</span><span>001/002 &#9733; Holo Rare</span></div>
+              </div>
+              <span class="tc-holo" aria-hidden="true"></span><span class="tc-glare" aria-hidden="true"></span>
+              <button type="button" class="fc-flip tc-flipbtn" aria-label="Flip Hayes's card">&#8635;</button>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="tc-back">
+                <svg class="tc-crest" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2B54FF"/><circle cx="24" cy="24" r="18" fill="none" stroke="#FF5A1F" stroke-width="1.4"/><text x="24" y="30" text-anchor="middle" font-family="Bricolage Grotesque, Arial Black, sans-serif" font-weight="800" font-size="17" fill="#FFFFFF">CC</text></svg>
+                <span class="tc-back-title">Council Computing</span>
+                <span class="tc-back-sub">Founders series &middot; 2026</span>
+                <p>Special moves: idea to working app fast, pixel-perfect redesigns, hunting down impossible bugs.</p>
+                <div class="fc-actions"><a class="btn" href="#quote">Work with Hayes <span aria-hidden="true">&rarr;</span></a><button type="button" class="btn ghost fc-flip">Flip back &#8635;</button></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="fcard tcard" data-founder="cooper" data-initials="C" style="--fc:#FF5A1F;--fc2:#E0A100">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="tc-frame">
+                <div class="tc-head">
+                  <span class="tc-stage">President &middot; Co-founder</span>
+                  <h3 class="tc-name">Cooper</h3>
+                  <span class="tc-hp"><small>HP</small>210</span>
+                  <span class="tc-type" title="Strategist type"><svg><use href="#i-bolt"/></svg></span>
+                </div>
+                <div class="fc-art"><canvas aria-hidden="true"></canvas><span class="fc-initials" aria-hidden="true">C</span><span class="fc-hint">hover to scatter</span></div>
+                <p class="tc-strip">Strategist type &middot; Lv. 99 &middot; Powered by big ideas</p>
+                <div class="tc-ability"><span class="tc-ab">Ability</span><b>Elevator Pitch</b><p>Explains any app we've built in under 30 seconds. The elevator is usually still moving.</p></div>
+                <div class="tc-move"><span class="tc-cost"><svg><use href="#i-cup"/></svg></span><b>Client Call</b><span class="tc-dmg">50</span><p>Turns "it's broken" into a plan with dates on it.</p></div>
+                <div class="tc-move"><span class="tc-cost"><svg><use href="#i-bolt"/></svg><svg><use href="#i-bolt"/></svg><svg><use href="#i-bolt"/></svg></span><b>Big Idea</b><span class="tc-dmg">130</span><p>Draw three cards. At least one of them is a startup.</p></div>
+                <div class="tc-wrr"><div><small>weakness</small>Bad Wi-Fi &times;2</div><div><small>resistance</small>Scope creep &minus;40</div><div><small>retreat</small><span class="tc-cost"><svg><use href="#i-cup"/></svg></span></div></div>
+                <p class="tc-flavor fc-bio">Runs the business side, so the code side can stay in its hoodie.</p>
+                <div class="tc-foot"><span>Illus. Council Computing</span><span>002/002 &#9733; Holo Rare</span></div>
+              </div>
+              <span class="tc-holo" aria-hidden="true"></span><span class="tc-glare" aria-hidden="true"></span>
+              <button type="button" class="fc-flip tc-flipbtn" aria-label="Flip Cooper's card">&#8635;</button>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="tc-back">
+                <svg class="tc-crest" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2B54FF"/><circle cx="24" cy="24" r="18" fill="none" stroke="#FF5A1F" stroke-width="1.4"/><text x="24" y="30" text-anchor="middle" font-family="Bricolage Grotesque, Arial Black, sans-serif" font-weight="800" font-size="17" fill="#FFFFFF">CC</text></svg>
+                <span class="tc-back-title">Council Computing</span>
+                <span class="tc-back-sub">Founders series &middot; 2026</span>
+                <p>Special moves: turning problems into plans, keeping projects on schedule, making clients happy.</p>
+                <div class="fc-actions"><a class="btn" href="#quote">Work with Cooper <span aria-hidden="true">&rarr;</span></a><button type="button" class="btn ghost fc-flip">Flip back &#8635;</button></div>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -556,11 +734,7 @@ h1, h2 { letter-spacing: -0.035em; }
         <span class="label">Get in touch</span>
         <h2 style="margin-top:16px">Ready to stop fighting your software?</h2>
         <p class="lede" style="font-size:17px">Tell us what you need built. We'll scope it, price it and reply within one business day.</p>
-        <div class="team">
-          <div class="person"><span class="avatar" style="background:var(--coral)" aria-hidden="true">HM</span><div><b>Hayes McNeill</b><span>CEO and co-founder</span></div></div>
-          <div class="person"><span class="avatar" style="background:var(--sky)" aria-hidden="true">C</span><div><b>Cooper</b><span>President and co-founder</span></div></div>
-        </div>
-        <div class="reach">
+        <div class="reach" style="margin-top:28px">
           <div class="reach-row"><div><small>Phone</small><b id="phone">(405) 696-9330</b></div><button type="button" class="copy" data-copy="phone">Copy</button></div>
         </div>
       </div>
@@ -661,8 +835,9 @@ h1, h2 { letter-spacing: -0.035em; }
     } }
   ];
 
-  let W = 0, H = 0, P = [], targets = [], shapeI = 0, mx = -1e4, my = -1e4, N = 2000;
+  let W = 0, H = 0, P = [], targets = [], shapeI = 0, mx = -1e4, my = -1e4, N = 2000, hole = false, holeT = 0;
   let COLORS = [C("text"), C("coral"), C("sky"), C("gold")];
+  addEventListener("cc-theme", () => { COLORS = [C("text"), C("coral"), C("sky"), C("gold")]; if (reduce) drawFrame(); });
   function sample(shape) {
     const off = document.createElement("canvas"); off.width = W; off.height = H;
     const g = off.getContext("2d"); g.fillStyle = "#fff"; g.strokeStyle = "#fff";
@@ -712,24 +887,44 @@ h1, h2 { letter-spacing: -0.035em; }
   const canvasOn = whenVisible(box);
   function tick(now) {
     if (canvasOn()) {
-      const R = 90, R2 = R * R, time = now * .001;
+      const R = 90, R2 = R * R, time = now * .001, home = hole ? .003 : .05;
       for (let i = 0; i < P.length; i++) {
         const p = P[i];
-        p.vx += (p.tx - p.x) * .05; p.vy += (p.ty - p.y) * .05;
+        p.vx += (p.tx - p.x) * home; p.vy += (p.ty - p.y) * home;
         const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
-        if (d2 < R2 && d2 > .01) { const d = Math.sqrt(d2), f = (1 - d / R) * 5; p.vx += dx / d * f; p.vy += dy / d * f; }
+        if (hole) {
+          // Black hole: everything spirals in toward the pointer
+          const d = Math.sqrt(d2) + 1, pull = Math.min(2.6, 900 / (d + 40)) * Math.min(1, (now - holeT) / 400);
+          p.vx -= dx / d * pull + dy / d * pull * .55; p.vy -= dy / d * pull - dx / d * pull * .55;
+        } else if (d2 < R2 && d2 > .01) { const d = Math.sqrt(d2), f = (1 - d / R) * 5; p.vx += dx / d * f; p.vy += dy / d * f; }
         p.vx += Math.sin(time * 1.3 + i) * .04; p.vy += Math.cos(time * 1.1 + i * .7) * .04;
         p.vx *= .84; p.vy *= .84; p.x += p.vx; p.y += p.vy;
       }
       drawFrame();
-      if (now - t0 > 4200) { t0 = now; setShape((shapeI + 1) % SHAPES.length, true); }
+      if (hole) t0 = now; else if (now - t0 > 4200) { t0 = now; setShape((shapeI + 1) % SHAPES.length, true); }
     } else t0 = now;
     requestAnimationFrame(tick);
   }
   $("dots").innerHTML = SHAPES.map(s => '<button type="button" aria-label="Show ' + s.name + '"></button>').join("");
   document.querySelectorAll("#dots button").forEach((b, i) => b.addEventListener("click", () => { t0 = performance.now(); setShape(i, true); }));
   box.addEventListener("pointermove", e => { const r = box.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
-  box.addEventListener("pointerleave", () => { mx = my = -1e4; });
+  box.addEventListener("pointerleave", () => { release(); mx = my = -1e4; });
+  function release() {
+    if (!hole) return;
+    hole = false;
+    // Supernova: blast everything outward from where the hole was, then rebuild the shape
+    P.forEach(p => { const dx = p.x - mx, dy = p.y - my, d = Math.sqrt(dx * dx + dy * dy) + 1, f = 26 + Math.random() * 16; p.vx += dx / d * f; p.vy += dy / d * f; });
+    $("pc-hint").innerHTML = "nice. hold again for another one";
+  }
+  box.addEventListener("pointerdown", e => {
+    if (reduce) return;
+    const r = box.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+    hole = true; holeT = performance.now();
+    $("pc-hint").innerHTML = "let go to make it explode";
+    box.setPointerCapture(e.pointerId);
+  });
+  box.addEventListener("pointerup", release);
+  box.addEventListener("pointercancel", release);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
     resize();
     if ("ResizeObserver" in window) { let rt, first = true; new ResizeObserver(() => { if (first) { first = false; return; } clearTimeout(rt); rt = setTimeout(resize, 150); }).observe(box); }
@@ -783,29 +978,50 @@ h1, h2 { letter-spacing: -0.035em; }
   if (!reduce) setTimeout(runBuild, 2500);
 
   /* ---------- Mini apps ---------- */
-  // BondDesk: highlight the next bond that needs attention
-  const bdRows = [...document.querySelectorAll("#bd-rows .bd-row")];
-  let bdi = 0;
-  const bdOn = whenVisible($("bd-rows"));
-  bdRows[1].classList.add("hot");
-  if (!reduce) setInterval(() => { if (!bdOn()) return; bdRows.forEach(r => r.classList.remove("hot")); bdRows[[1, 2, 3][++bdi % 3]].classList.add("hot"); }, 1600);
+  // BondDesk: pending bonds get reviewed and approved, and the counters update
+  const BONDS = [["Sample Contracting Co.", "Final Bond", "ok", "$250,000"], ["Example Builders LLC", "Bid Bond", "pend", "$18,500"], ["Demo Site Services", "Maintenance", "no", "$74,200"], ["Redbud Paving", "License Bond", "pend", "$12,000"]];
+  const PILL = { ok: "Approved", pend: "Pending", no: "Not Approved" };
+  const bdTable = $("bd-table");
+  let bonds = BONDS.map(b => b.slice());
+  function drawBonds() {
+    bdTable.querySelectorAll(".bdw-tr:not(.bdw-th)").forEach(r => r.remove());
+    bonds.forEach((b, i) => bdTable.insertAdjacentHTML("beforeend", '<div class="bdw-tr" data-i="' + i + '"><span>' + b[0] + '</span><span>' + b[1] + '</span><span class="bdp ' + b[2] + '">' + PILL[b[2]] + '</span><span>' + b[3] + '</span></div>'));
+  }
+  function bump(id, d) { const el = $(id); el.textContent = +el.textContent + d; el.classList.add("bump"); setTimeout(() => el.classList.remove("bump"), 300); }
+  drawBonds();
+  const bdOn = whenVisible(bdTable);
+  if (!reduce) setInterval(() => {
+    if (!bdOn()) return;
+    const i = bonds.findIndex(b => b[2] === "pend");
+    if (i < 0) { bonds = BONDS.map(b => b.slice()); drawBonds(); $("bd-ok").textContent = 118; $("bd-pend").textContent = 9; return; }
+    const row = bdTable.querySelector('[data-i="' + i + '"]');
+    row.classList.add("hot");
+    setTimeout(() => { bonds[i][2] = "ok"; const p = row.querySelector(".bdp"); p.className = "bdp ok"; p.textContent = "Approved"; bump("bd-ok", 1); bump("bd-pend", -1); setTimeout(() => row.classList.remove("hot"), 700); }, 800);
+  }, 2400);
 
-  // Essay Notebook: a student draft that writes itself
-  const ESSAY = "My great-grandmother kept a jar of red dirt from 1935 on her kitchen windowsill. She said the dust came so thick that spring that her mother hung wet sheets over the windows just to breathe.";
-  const essay = $("essay"), coach = $("coach");
+  // Essay Notebook: a paragraph drafts itself, gets approved, and the next one starts
+  const ESSAYS = [
+    "My great-grandmother kept a jar of red dirt from 1935 on her kitchen windowsill. She said the dust came so thick that spring that her mother hung wet sheets over the windows just to breathe.",
+    "The storms did more than ruin crops. Families who had farmed the same land for decades packed what they could carry and drove west, hoping California would have work.",
+    "Today the same fields are green again, but the lesson stuck. Farmers here still plant windbreaks, and my grandmother still checks the sky before she hangs the laundry."
+  ];
+  const essay = $("essay"), enStep = $("en-step"), approve = $("en-approve");
   const essayOn = whenVisible(essay);
+  let ei = 0;
   function runEssay() {
     if (!essayOn()) { setTimeout(runEssay, 900); return; }
-    essay.textContent = ""; coach.classList.add("off");
+    const text = ESSAYS[ei % ESSAYS.length];
+    enStep.textContent = "Paragraph " + (2 + ei % ESSAYS.length) + " of 5";
+    essay.textContent = "";
     let n = 0;
     (function type() {
-      if (n < ESSAY.length) { essay.textContent = ESSAY.slice(0, ++n); if (n === 82) coach.classList.remove("off"); setTimeout(type, 28 + Math.random() * 40); }
-      else setTimeout(runEssay, 3600);
+      if (n < text.length) { essay.textContent = text.slice(0, ++n); setTimeout(type, 22 + Math.random() * 34); return; }
+      setTimeout(() => { approve.classList.add("press"); setTimeout(() => { approve.classList.remove("press"); ei++; setTimeout(runEssay, 500); }, 450); }, 1800);
     })();
   }
-  if (reduce) { essay.textContent = ESSAY; coach.classList.remove("off"); } else runEssay();
+  if (reduce) essay.textContent = ESSAYS[0]; else runEssay();
 
-  // Project Organizer: cards move across the board
+  // Project Organizer: tasks move across the board while the Prompt In timer runs
   const cols = [...document.querySelectorAll("#kanban .col")];
   const kbOn = whenVisible($("kanban"));
   function moveCard(card, col) {
@@ -820,41 +1036,45 @@ h1, h2 { letter-spacing: -0.035em; }
     const list = cardsIn(cols[from]);
     if (list.length) moveCard(list[0], cols[from + 1]);
   }, 2000);
+  if (!reduce) setInterval(() => { if (kbOn()) { const m = $("po-min"); m.textContent = +m.textContent + 1; } }, 3000);
 
-  // CountDracula: deal a six-deck shoe and keep a real Hi-Lo count
+  // CountDracula: a real Hi-Lo speed drill through a shuffled deck
   const RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"], SUITS = ["&spades;", "&hearts;", "&diams;", "&clubs;"];
-  const QUIPS = ["\"Keep your count, mortal.\"", "\"The shoe remembers.\"", "\"Low cards favor me. For now.\"", "\"Count true, or count your losses.\""];
-  const hand = $("hand"); let rc = 0, dealt = 0, slot = 0;
   const hiLo = r => ["2", "3", "4", "5", "6"].includes(r) ? 1 : ["10", "J", "Q", "K", "A"].includes(r) ? -1 : 0;
-  const dOn = whenVisible(hand);
-  function deal(force) {
-    if (!force && !dOn()) return;
-    if (dealt >= 40) { rc = 0; dealt = 0; hand.innerHTML = ""; slot = 0; $("dealer").textContent = QUIPS[Math.random() * QUIPS.length | 0]; }
-    const r = RANKS[Math.random() * 13 | 0], s = Math.random() * 4 | 0;
-    rc += hiLo(r); dealt++;
-    const el = document.createElement("div");
-    el.className = "pc" + (s === 1 || s === 2 ? " red" : "");
-    el.innerHTML = "<small>" + r + "</small>" + SUITS[s];
-    const left = (slot % 6) * 34; slot++;
-    el.style.left = left + "px"; el.style.zIndex = slot; el.style.setProperty("--fx", (hand.clientWidth - left + 30) + "px");
-    hand.appendChild(el);
-    while (hand.children.length > 6) hand.firstChild.remove();
-    const decks = Math.max(.5, (312 - dealt) / 52), tc = rc / decks;
-    $("rc").textContent = (rc > 0 ? "+" : "") + rc; $("tc").textContent = (tc > 0 ? "+" : "") + tc.toFixed(1); $("cards").textContent = dealt;
+  const cdCard = $("cd-card"), cdOn = whenVisible(cdCard);
+  let deck = [], rc = 0;
+  function newDeck() { deck = []; RANKS.forEach(r => [0, 1, 2, 3].forEach(s => deck.push([r, s]))); for (let i = deck.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [deck[i], deck[j]] = [deck[j], deck[i]]; } rc = 0; }
+  function flash() {
+    if (!cdOn()) return;
+    if (deck.length <= 32) newDeck();
+    const [r, s] = deck.pop(); rc += hiLo(r);
+    cdCard.className = "cdw-card" + (s === 1 || s === 2 ? " red" : "");
+    cdCard.innerHTML = "<small>" + r + "</small>" + SUITS[s];
+    void cdCard.offsetWidth; cdCard.classList.add("flip");
+    $("rc").textContent = (rc > 0 ? "+" : "") + rc; $("cards").textContent = 52 - deck.length;
   }
-  for (let i = 0; i < 5; i++) deal(true);
-  if (!reduce) setInterval(deal, 1100);
-
-  // Launchpad: upvotes roll in
-  const LP = [["Study Buddy", "sky", 214], ["Tide Timer", "mint", 187], ["Pixel Pets", "coral", 342], ["Bus Tracker", "gold", 96], ["Fit Log", "violet", 151], ["Quiz Rush", "sky", 275]];
-  $("lp").innerHTML = LP.map((p, i) => '<div class="lp-t"><div class="thumb" style="background:linear-gradient(135deg, var(--' + p[1] + '), color-mix(in srgb, var(--' + p[1] + ') 40%, var(--bg)))"></div><footer><span>' + p[0] + '</span><span class="vote" id="v' + i + '">&#9650; <b>' + p[2] + '</b></span></footer></div>').join("");
-  const lpOn = whenVisible($("lp"));
+  newDeck(); flash();
+  if (!reduce) setInterval(flash, 1100);
+  const cdTiles = [...document.querySelectorAll("#cd-tiles .cdw-tile")];
+  let cti = 4;
   if (!reduce) setInterval(() => {
-    if (!lpOn()) return;
-    const i = Math.random() * LP.length | 0; LP[i][2]++;
-    const v = $("v" + i); v.querySelector("b").textContent = LP[i][2];
-    v.classList.remove("bump"); void v.offsetWidth; v.classList.add("bump");
-  }, 700);
+    if (!cdOn()) return;
+    cdTiles.forEach(t => t.classList.remove("on")); cti = (cti + 1) % cdTiles.length; cdTiles[cti].classList.add("on");
+    const d = $("cd-drops"); d.textContent = (parseInt(d.textContent.replace(/,/g, ""), 10) + 25).toLocaleString("en-US");
+  }, 2600);
+
+  // Pray For Them: the week's streak fills in day by day
+  const DAYS = ["M", "T", "W", "T", "F", "S", "S"];
+  $("pf-days").innerHTML = DAYS.map(d => "<span>" + d + "<i></i></span>").join("");
+  const dayEls = [...document.querySelectorAll("#pf-days i")], pfOn = whenVisible($("pf-days"));
+  let pfDay = 3;
+  function drawDays() { dayEls.forEach((el, i) => { el.className = i < pfDay ? "done" : i === pfDay ? "today" : ""; }); $("pf-streak").textContent = pfDay; }
+  drawDays();
+  if (!reduce) setInterval(() => {
+    if (!pfOn()) return;
+    const t = $("pf-today"); t.textContent = +t.textContent + 1;
+    if (+t.textContent >= 3) { t.textContent = 0; pfDay = pfDay >= 7 ? 1 : pfDay + 1; if (pfDay === 6) $("pf-ans").textContent = +$("pf-ans").textContent + 1; drawDays(); }
+  }, 900);
 
   /* ---------- Command palette ---------- */
   if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) document.querySelectorAll("kbd").forEach(k => { if (k.textContent === "Ctrl K") k.textContent = "⌘ K"; });
@@ -863,11 +1083,15 @@ h1, h2 { letter-spacing: -0.035em; }
     { t: "See our work", h: "#work", k: "Section" },
     { t: "How it works", h: "#process", k: "Section" },
     { t: "What we build", h: "#services", k: "Section" },
+    { t: "Meet the founders", h: "#team", k: "Section" },
     { t: "Get a free quote", h: "#quote", k: "Section", go: () => setTimeout(() => $("q-name").focus({ preventScroll: true }), 600) },
     { t: "Copy phone number", k: "Action", go: () => copyText("phone") },
     { t: "Next particle shape", h: "#top", k: "Action", go: () => { t0 = performance.now(); setShape((shapeI + 1) % SHAPES.length, true); } },
+    { t: "Two ways to work with us", h: "#ways", k: "Section" },
+    { t: "Open the terminal", h: "#terminal", k: "Section", go: () => setTimeout(() => $("term-in").focus({ preventScroll: true }), 600) },
     { t: "Back to top", h: "#top", k: "Section" }
   ];
+  window.CC_CMDS = CMDS; // gimmicks.js adds its own commands here
   const pal = $("pal"), inp = $("cmd-input"), list = $("cmd-list");
   let sel = 0, shown = CMDS, lastFocus = null;
   function renderPal() {
@@ -915,5 +1139,7 @@ h1, h2 { letter-spacing: -0.035em; }
   });
 })();
 </script>
+<script src="gimmicks.js"></script>
+<script src="showcase.js"></script>
 </body>
 </html>

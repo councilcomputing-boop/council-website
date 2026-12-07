@@ -1,0 +1,9 @@
+{
+  "name": "council-website",
+  "private": true,
+  "type": "module",
+  "description": "Council Computing homepage. Static files, plus one Netlify function (HAL, the chat assistant).",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.135.0"
+  }
+}
