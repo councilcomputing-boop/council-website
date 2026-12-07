@@ -86,7 +86,13 @@ html.sc-fade, html.sc-fade * { transition: background-color .5s ease, border-col
 .tcard .fc-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .tcard .fc-initials { position: absolute; inset: 0; display: grid; place-items: center; font: 800 80px/1 var(--display); color: var(--fc); letter-spacing: -.04em; }
 .tcard .fc-art.live .fc-initials { opacity: 0; }
-/* Headshot: a 200px circle in the picture box, particles glowing around it */
+/* Card art: the AI illustration fills the picture window, like a real trading card */
+.tcard .fc-art.has-art { height: 232px; }
+.tcard .fc-art.has-art canvas { display: none; }
+.tc-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.tcard:hover .tc-art { transform: scale(1.04); }
+.tcard.locked-in .tc-art { filter: invert(1) hue-rotate(180deg); }
+/* Headshot: a 200px circle in the picture box, particles glowing around it (not used while the card art is on) */
 .tcard .fc-art.has-photo { height: 232px; display: grid; place-items: center; }
 .tcard .fc-art.has-photo canvas { opacity: .55; }
 .tc-photo { position: relative; z-index: 1; width: 200px; max-width: 86%; aspect-ratio: 1; height: auto; border-radius: 50%; object-fit: cover; display: block;
@@ -116,6 +122,20 @@ html.sc-fade, html.sc-fade * { transition: background-color .5s ease, border-col
   background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, .9), rgba(255, 255, 255, .2) 24%, transparent 55%); }
 .tcard:hover .tc-glare { opacity: 1; }
 @media (hover: none) { .tc-glare { opacity: .6; } .tc-flipbtn { opacity: 1; } }
+/* Lock In: Hayes's midnight move */
+.tc-lockin { appearance: none; width: 100%; text-align: left; font: inherit; color: inherit; background: transparent; border: 0; border-top: 1px solid rgba(18, 21, 28, .12); border-radius: 0; cursor: pointer; position: relative; }
+.tc-lockin:hover { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fc) 9%, transparent), transparent); }
+.tc-lockin .tc-try { font-weight: 700; color: var(--fc); }
+.tcard.dvorak .tc-lockin .tc-try::after { content: " \266A Dvo\0159\00E1k No. 9 playing..."; color: #12151C; font-weight: 600; animation: blink 1.2s steps(1) infinite; }
+.tc-note { position: absolute; z-index: 4; pointer-events: none; font-size: 18px; color: var(--fc); animation: note 2.4s ease-out forwards; }
+@keyframes note { from { transform: translate(0, 0) rotate(-10deg); opacity: 1; } to { transform: translate(var(--dx, 20px), -120px) rotate(14deg); opacity: 0; } }
+/* Locked in: the whole card goes dark mode and glows */
+.tcard.locked-in .fc-front { animation: lockglow 1.6s ease-in-out infinite alternate; }
+.tcard.locked-in .tc-frame { filter: invert(1) hue-rotate(180deg); }
+.tcard.locked-in .tc-photo { filter: invert(1) hue-rotate(180deg); }
+.tcard.locked-in .tc-lockin .tc-dmg { color: #B00020; }
+@keyframes lockglow { from { box-shadow: 0 0 0 0 transparent, 0 26px 50px -22px rgba(14, 17, 22, .5); } to { box-shadow: 0 0 34px 6px color-mix(in srgb, var(--fc) 70%, transparent), 0 26px 50px -22px rgba(14, 17, 22, .5); } }
+
 /* Card back */
 .tcard .fc-back { transform: rotateY(180deg); padding: 11px; background: linear-gradient(145deg, #F7E6A6, #D6AE3A 25%, #FFF3C4 45%, #C9971F 70%, #F2D77A); }
 .tc-back { height: 100%; border-radius: 9px; display: grid; align-content: center; justify-items: center; gap: 12px; padding: 26px 22px; text-align: center; color: #fff;
