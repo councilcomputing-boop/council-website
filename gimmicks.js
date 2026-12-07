@@ -242,7 +242,7 @@ const GIMMICKS = {
   /* ── clickSparks ── */
   if (GIMMICKS.clickSparks) {
     document.addEventListener("click", e => {
-      if (e.target.closest("a, button, input, textarea, label, .canvas-box, .fc-art, .pal-back, .fcard, .swarm, .term, .hal-panel, .sc-pop")) return;
+      if (e.target.closest("a, button, input, textarea, label, .canvas-box, .fc-art, .pal-back, .fcard, .swarm, .hal-panel, .sc-pop")) return;
       burst(e.clientX, e.clientY, 14, "spark");
     });
   }
@@ -275,7 +275,7 @@ const GIMMICKS = {
   /* ── reveal ── */
   if (GIMMICKS.reveal && !reduce && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("gm-in"); io.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -40px 0px" });
-    $$(".tile, .step, .svc, .fcard, .editor, .preview, .quote, .way, .term").forEach((el, i) => {
+    $$(".tile, .step, .svc, .fcard, .editor, .preview, .quote, .way").forEach((el, i) => {
       el.classList.add("gm-rv"); el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el);
       el.addEventListener("transitionend", () => { el.style.transitionDelay = ""; }, { once: true });
     });

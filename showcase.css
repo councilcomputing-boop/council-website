@@ -1,11 +1,10 @@
 /* ============================================================
    SHOWCASE: the big pieces that show what we can build.
    Color palettes, the cursor swarm, two ways to work with us,
-   founder trading cards, the terminal, and HAL the chat assistant.
+   founder trading cards, and HAL the chat assistant.
    ============================================================ */
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-code { font-family: var(--mono); font-size: .9em; background: var(--bg-2); border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; }
 
 /* ── Color palettes (header swatch button, or "theme <name>" in the terminal) ── */
 html[data-palette="grape"]  { --coral: #7A3CFF; --sky: #FF3D9A; --gold: #F5A300; --violet: #2BB8FF; --mint: #12B76A; }
@@ -87,6 +86,11 @@ html.sc-fade, html.sc-fade * { transition: background-color .5s ease, border-col
 .tcard .fc-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .tcard .fc-initials { position: absolute; inset: 0; display: grid; place-items: center; font: 800 80px/1 var(--display); color: var(--fc); letter-spacing: -.04em; }
 .tcard .fc-art.live .fc-initials { opacity: 0; }
+/* Headshot: a 200px circle in the picture box, particles glowing around it */
+.tcard .fc-art.has-photo { height: 232px; display: grid; place-items: center; }
+.tcard .fc-art.has-photo canvas { opacity: .55; }
+.tc-photo { position: relative; z-index: 1; width: 200px; max-width: 86%; aspect-ratio: 1; height: auto; border-radius: 50%; object-fit: cover; display: block;
+  border: 4px solid #fff; box-shadow: 0 0 0 3px var(--fc), 0 12px 28px -10px rgba(14, 17, 22, .55); background: #EEF1F7; }
 .tcard .fc-hint { position: absolute; right: 8px; bottom: 6px; font-family: var(--mono); font-size: 10px; color: #5A606C; }
 .tc-strip { margin: -2px 6px 0; text-align: center; font: italic 600 10px var(--body); color: #3C4250; padding: 2px 6px; border-radius: 3px;
   background: linear-gradient(90deg, #E5C66B, #F7EBC0 50%, #E5C66B); }
@@ -105,19 +109,13 @@ html.sc-fade, html.sc-fade * { transition: background-color .5s ease, border-col
 .tc-wrr .tc-cost svg { width: 15px; height: 15px; background: #8B6B3D; }
 .tc-flavor { font: italic 11px/1.4 Georgia, "Times New Roman", serif; color: #3C4250; border: 1px solid rgba(201, 151, 31, .55); border-radius: 4px; padding: 5px 7px; min-height: 3.2em; }
 .tc-foot { display: flex; justify-content: space-between; gap: 6px; font: 600 8.5px var(--body); color: #5A606C; }
-.tc-flipbtn { position: absolute; z-index: 3; top: 14px; right: 14px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(18, 21, 28, .55); color: #fff; font-size: 15px; cursor: pointer; opacity: 0; transition: opacity .2s; }
+.tc-flipbtn { position: absolute; z-index: 3; top: 72px; right: 30px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(18, 21, 28, .55); color: #fff; font-size: 15px; cursor: pointer; opacity: 0; transition: opacity .2s; }
 .tcard:hover .tc-flipbtn, .tc-flipbtn:focus-visible { opacity: 1; }
-/* Foil: a rainbow sheen and a glare that follow the mouse */
-.tc-holo, .tc-glare { position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; }
-.tc-holo { mix-blend-mode: color-dodge; opacity: .22; transition: opacity .3s;
-  background:
-    repeating-linear-gradient(118deg, #ff3c8a 0%, #ffc23d 7%, #3dff9e 14%, #3dc3ff 21%, #a53dff 28%, #ff3c8a 35%) calc(var(--mx) * 1.6) calc(var(--my) * 1.6) / 260% 260%,
-    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .7) 0 1px, transparent 1.5px) 0 0 / 13px 13px; }
-.tc-glare { mix-blend-mode: soft-light; opacity: 0; transition: opacity .3s; background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, .95), rgba(255, 255, 255, .25) 22%, transparent 55%); }
-.tcard:hover .tc-holo { opacity: .55; }
+/* Shine: a soft glare that follows the mouse (or the phone's tilt) */
+.tc-glare { position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; mix-blend-mode: soft-light; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, .9), rgba(255, 255, 255, .2) 24%, transparent 55%); }
 .tcard:hover .tc-glare { opacity: 1; }
-@media (hover: none) { .tc-holo { animation: foil 6s ease-in-out infinite alternate; opacity: .4; } .tc-flipbtn { opacity: 1; } }
-@keyframes foil { from { background-position: 0 0, 0 0; } to { background-position: 160% 120%, 0 0; } }
+@media (hover: none) { .tc-glare { opacity: .6; } .tc-flipbtn { opacity: 1; } }
 /* Card back */
 .tcard .fc-back { transform: rotateY(180deg); padding: 11px; background: linear-gradient(145deg, #F7E6A6, #D6AE3A 25%, #FFF3C4 45%, #C9971F 70%, #F2D77A); }
 .tc-back { height: 100%; border-radius: 9px; display: grid; align-content: center; justify-items: center; gap: 12px; padding: 26px 22px; text-align: center; color: #fff;
@@ -131,25 +129,6 @@ html.sc-fade, html.sc-fade * { transition: background-color .5s ease, border-col
 .tc-back .fc-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 4px; }
 .tc-back .btn { background: #fff; color: #12151C; }
 .tc-back .btn.ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .6); }
-
-/* ── Terminal ── */
-.term { --t-bg: #0A0C17; --t-line: #262B45; --t-text: #D7DCF0; --t-dim: #8389A6; --t-ok: #6FDDB0; --t-hi: #7CC6FF; --t-warn: #F6C453;
-  background: var(--t-bg); border: 1px solid var(--t-line); border-radius: 16px; overflow: hidden; color: var(--t-text); font-family: var(--mono); font-size: 14px;
-  box-shadow: 0 1px 2px rgba(14, 17, 22, .06), 0 14px 34px -18px rgba(14, 17, 22, .4); }
-html[data-palette="terminal"] .term { --t-hi: var(--coral); --t-ok: var(--coral); }
-.term-bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--t-line); color: var(--t-dim); font-size: 12.5px; background: #121527; }
-.term-bar .lights { display: flex; gap: 6px; }
-.term-bar .lights i { width: 10px; height: 10px; border-radius: 50%; background: #343A5C; }
-.term-bar .lights i:nth-child(1) { background: #FF5F57; } .term-bar .lights i:nth-child(2) { background: #FEBC2E; } .term-bar .lights i:nth-child(3) { background: #28C840; }
-.term-out { height: 300px; overflow-y: auto; padding: 14px 16px 4px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; position: relative; }
-.term-out .cmd { color: var(--t-dim); }
-.term-out .cmd b { color: var(--t-hi); font-weight: 500; }
-.term-out .ok { color: var(--t-ok); } .term-out .hi { color: var(--t-hi); } .term-out .warn { color: var(--t-warn); } .term-out .dim { color: var(--t-dim); }
-.term-out a { color: var(--t-hi); }
-.term-line { display: flex; align-items: center; gap: 10px; padding: 8px 16px 14px; }
-.term-line label { color: var(--t-ok); white-space: nowrap; flex: none; }
-.term-line input { flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: var(--t-text); font: 16px var(--mono); caret-color: var(--t-ok); }
-.term canvas.rain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 /* ── HAL, the chat assistant ── */
 .hal-fab { position: fixed; z-index: 90; right: max(18px, calc(env(safe-area-inset-right, 0px) + 12px)); bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 12px));
@@ -199,7 +178,6 @@ html[data-palette="terminal"] .term { --t-hi: var(--coral); --t-ok: var(--coral)
   .founders { grid-template-columns: minmax(0, 360px); }
   .hal-fab .hal-fab-txt { display: none; }
   .hal-fab { padding: 8px; }
-  .term-out { height: 260px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hal-orb i { display: none; }

@@ -1,6 +1,6 @@
 /* ============================================================
-   SHOWCASE: color palettes, the cursor swarm, the terminal,
-   and HAL the chat assistant. Loads after gimmicks.js.
+   SHOWCASE: color palettes, the cursor swarm, and HAL the
+   chat assistant. Loads after gimmicks.js.
    ============================================================ */
 (function () {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -353,126 +353,6 @@
     return { replay };
   })();
 
-  /* ─────────────── Terminal ─────────────── */
-  (function terminal() {
-    const out = $("term-out"), form = $("term-form"), input = $("term-in"), box = $("term");
-    if (!out || !form) return;
-    const history = []; let hi = 0;
-    const print = (html, cls) => { const d = document.createElement("div"); if (cls) d.className = cls; d.innerHTML = html; out.appendChild(d); out.scrollTop = out.scrollHeight; return d; };
-    const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
-    const JOKES = [
-      "Why do programmers prefer dark mode? Because light attracts bugs.",
-      "I told the spreadsheet a joke. It didn't get it. It was looking up the punchline in column F.",
-      "There are 10 kinds of people: those who understand binary and those who don't.",
-      "A QA engineer walks into a bar. Orders 1 beer. Orders 0 beers. Orders -1 beers. Orders a lizard. The bar works. A customer asks where the bathroom is. The bar catches fire.",
-      "Our code has no bugs. It has surprise features.",
-      "Why did the database break up with the spreadsheet? Too many unresolved references.",
-    ];
-    const C = {
-      help: () => print([
-        '<span class="hi">Things you can type:</span>',
-        "  about        who we are",
-        "  services     what we build",
-        "  work         our projects",
-        "  hire         start a quote (the important one)",
-        "  hal [text]   talk to HAL, our AI",
-        "  theme [name] change the site colors: " + PALETTES.map(p => p.id).join(", "),
-        "  deploy       ship something to production",
-        "  joke         a programmer joke, quality not guaranteed",
-        "  coffee       refuel",
-        "  matrix       you know what this does",
-        "  swarm        call the cursors back",
-        "  clear        clean the screen",
-        '<span class="dim">There are a few hidden ones too.</span>',
-      ].join("\n")),
-      about: () => print("Council Computing is two founders in Oklahoma who build custom software for businesses that have outgrown spreadsheets, plus a few apps of our own.\nHayes builds. Cooper runs the business. Both eat a lot of snacks."),
-      services: () => print("Web applications       replace spreadsheets and almost-right tools\nInternal dashboards    built for how your team actually works\nAutomations            stop copying data between systems by hand\nMobile apps            work on any phone, no app store needed"),
-      work: () => print('BondDesk            surety bond tracking  <a href="bond-desk.html">open</a>\nEssay Notebook      AI writing coach      <a href="https://essaynotebook.com" target="_blank" rel="noopener">essaynotebook.com</a>\nProject Organizer   startup toolkit       <a href="project-organizer.html">open</a>\nCountDracula        card counting trainer <a href="count-dracula.html">open</a>\nPray For Them       prayer requests app   <a href="prayer-profiles.html">open</a>'),
-      hire: () => { print('<span class="ok">Excellent choice. Opening the quote form...</span>'); setTimeout(openQuote, 400); },
-      quote: () => C.hire(),
-      hal: args => { print('<span class="hi">Connecting you to HAL...</span>'); if (window.CC_HAL) window.CC_HAL.open(args.join(" ")); },
-      theme: args => {
-        const id = (args[0] || "").toLowerCase();
-        if (!id) { print("Pick one: " + PALETTES.map(p => '<span class="hi">' + p.id + "</span>").join(", ") + '\nExample: <span class="hi">theme grape</span>'); return; }
-        const p = PALETTES.find(x => x.id === id || x.name.toLowerCase().startsWith(id));
-        if (!p) { print('<span class="warn">No theme called "' + esc(id) + '".</span> Try: ' + PALETTES.map(x => x.id).join(", ")); return; }
-        setPalette(p.id, false); print('<span class="ok">Repainted the whole site: ' + p.name + ".</span>");
-      },
-      dark: () => { if (FX().setDark) { FX().setDark(true); print('<span class="ok">Night shift on.</span>'); } },
-      light: () => { if (FX().setDark) { FX().setDark(false); print('<span class="ok">Lights on.</span>'); } },
-      joke: () => print(JOKES[Math.random() * JOKES.length | 0]),
-      coffee: async () => {
-        print("    ( (\n     ) )\n  ........\n  |      |]\n  \\      /\n   `----'");
-        const line = print('<span class="dim">Brewing [          ]</span>');
-        for (let i = 1; i <= 10; i++) { await wait(140); line.innerHTML = '<span class="dim">Brewing [' + "#".repeat(i) + " ".repeat(10 - i) + "]</span>"; }
-        print('<span class="ok">Coffee ready. Productivity +12%. Patience -3%.</span>');
-      },
-      deploy: async () => {
-        const steps = ["Running tests", "Bundling 1,204 files", "Asking the server nicely", "Uploading", "Warming up the cache", "Double-checking the button colors"];
-        for (const s of steps) { const l = print('<span class="dim">' + s + "...</span>"); await wait(380 + Math.random() * 300); l.innerHTML += ' <span class="ok">done</span>'; }
-        print('<span class="ok">Deployed to production in 2.8 s.</span> <span class="dim">(Not really. But that is how fast it feels.)</span>');
-        if (FX().confettiRain) FX().confettiRain();
-      },
-      matrix: async () => {
-        if (reduce) { print('<span class="ok">Wake up, Neo.</span>'); return; }
-        const c = document.createElement("canvas"); c.className = "rain"; out.appendChild(c);
-        const r = out.getBoundingClientRect(); c.width = r.width; c.height = out.scrollHeight;
-        c.style.inset = "0 0 auto 0"; c.style.height = out.scrollHeight + "px";
-        const g = c.getContext("2d"), cols = Math.floor(c.width / 14), drops = Array(cols).fill(0).map(() => Math.random() * -30);
-        const end = performance.now() + 4200;
-        await new Promise(res => (function f(now) {
-          g.fillStyle = "rgba(10,12,23,.18)"; g.fillRect(0, 0, c.width, c.height);
-          g.fillStyle = "#2BE07F"; g.font = "13px monospace";
-          drops.forEach((d, i) => { g.fillText(String.fromCharCode(0x30A0 + Math.random() * 96), i * 14, d * 14); drops[i] = d * 14 > c.height && Math.random() > .95 ? 0 : d + 1; });
-          if (now < end) requestAnimationFrame(f); else res();
-        })(performance.now()));
-        c.remove(); print('<span class="ok">Wake up. You have a quote form to fill out.</span>');
-      },
-      swarm: () => { print('<span class="ok">Calling the cursors back...</span>'); setTimeout(() => { goTo("#top"); if (swarm) swarm.replay(); }, 300); },
-      confetti: () => { if (FX().confettiRain) FX().confettiRain(); print('<span class="ok">Party mode.</span>'); },
-      fireworks: () => { if (FX().fireworks) FX().fireworks(); print('<span class="ok">Ooooh.</span>'); },
-      ls: () => print("projects/   snacks/   secrets.txt   todo.md   definitely-not-a-virus.exe"),
-      cat: args => {
-        const f = (args[0] || "").toLowerCase();
-        if (f === "secrets.txt") print("1. We test everything on real phones.\n2. The Snacks: 100 stat on the founder cards is accurate.\n3. There is no 3.");
-        else if (f === "todo.md") print("- [x] build the website\n- [x] add a terminal to the website\n- [ ] stop adding things to the website");
-        else print('<span class="warn">cat: ' + esc(f || "nothing") + ": no such file</span>");
-      },
-      cd: args => print((args[0] || "").replace(/\/$/, "") === "snacks" ? "You found the snack drawer. Hayes would like it back." : '<span class="dim">You are already exactly where you need to be.</span>'),
-      whoami: () => print("guest. Future client, probably."),
-      date: () => print(new Date().toLocaleString("en-US", { dateStyle: "full", timeStyle: "short", timeZone: "America/Chicago" }) + " in Oklahoma"),
-      sudo: args => { if (/^(hire|quote)/.test(args.join(" "))) C.hire(); else print("Nice try. You don't need sudo here, you need a quote. Type <span class=\"hi\">hire</span>."); },
-      rm: () => print('<span class="warn">Absolutely not.</span>'),
-      "definitely-not-a-virus.exe": () => print("Running... just kidding. It's a picture of a cat. You can't see it, but it's very cute."),
-      "./definitely-not-a-virus.exe": () => C["definitely-not-a-virus.exe"](),
-      exit: () => print("There is no escape. But there is a quote form. Type <span class=\"hi\">hire</span>."),
-      hello: () => print("Hello, human."), hi: () => C.hello(),
-      ping: () => print("pong (4 ms, Oklahoma)"),
-      clear: () => { out.innerHTML = ""; },
-    };
-    async function run(raw) {
-      const line = raw.trim(); if (!line) return;
-      print('<span class="cmd">guest@council:~$ <b>' + esc(line) + "</b></span>");
-      history.push(line); hi = history.length;
-      const [cmd, ...args] = line.split(/\s+/);
-      const fn = C[cmd.toLowerCase()];
-      if (fn) await fn(args);
-      else print('<span class="warn">command not found: ' + esc(cmd) + '</span>. Type <span class="hi">help</span> for the list.');
-    }
-    print('<span class="hi">Council Computing shell 2.6</span> <span class="dim">(definitely a real server)</span>\nType <span class="hi">help</span> to see what it can do.');
-    form.addEventListener("submit", e => { e.preventDefault(); const v = input.value; input.value = ""; run(v); });
-    input.addEventListener("keydown", e => {
-      if (e.key === "ArrowUp" && history.length) { e.preventDefault(); hi = Math.max(0, hi - 1); input.value = history[hi]; }
-      else if (e.key === "ArrowDown" && history.length) { e.preventDefault(); hi = Math.min(history.length, hi + 1); input.value = history[hi] || ""; }
-      else if (e.key === "Tab") {
-        const v = input.value.trim().toLowerCase(); if (!v) return;
-        const m = Object.keys(C).filter(k => k.startsWith(v) && !k.startsWith("."));
-        if (m.length) { e.preventDefault(); input.value = m[0] + " "; }
-      }
-    });
-    box.addEventListener("click", e => { if (!e.target.closest("a") && !getSelection().toString()) input.focus({ preventScroll: true }); });
-  })();
-
   /* ─────────────── HAL, the chat assistant ─────────────── */
   (function hal() {
     const MAX_PER_VISIT = 30;
@@ -522,7 +402,7 @@
       if (/app|product|sell|subscription|essay|notebook/.test(s)) return "We sell apps we build and run ourselves on monthly plans. Essay Notebook is one: an AI writing coach for students at essaynotebook.com. We also build custom apps that you own outright.";
       if (/build|do you do|services|make|what do/.test(s)) return "Custom web apps, dashboards, automations, and mobile apps that work on any phone. If your team does it by hand or in a spreadsheet, we can probably build something better.";
       if (/joke|funny/.test(s)) return "Why do programmers prefer dark mode? Because light attracts bugs. I have been told this joke is my best one. I have also been told that is not a compliment.";
-      if (/who|founder|team|hayes|cooper/.test(s)) return "Council Computing is two founders. Hayes builds the apps. Cooper runs the business and talks with clients. Their trading cards are a little further down the page.";
+      if (/who|founder|team|hayes|cooper/.test(s)) return "Council Computing is two founders. Hayes McNeill builds the apps. Cooper Stephens runs the business and talks with clients. Their trading cards are a little further down the page.";
       if (/contact|phone|call|email|talk to/.test(s)) return "The quickest way is the quote form. A human replies within one business day. You can also call (405) 696-9330. [[quote]]";
       if (/^(hi|hello|hey|yo|sup)\b/.test(s)) return "Hello. I'm HAL. Ask me what we build, how pricing works, or for a joke I'm unreasonably proud of.";
       return "My link to the mothership is down, so I'm running on my backup answers right now. Ask me about what we build or pricing, or send the quote form and a human will reply within one business day. [[quote]]";
@@ -577,7 +457,7 @@
   })();
 
   /* ─────────────── Founder cards on touch screens ─────────────── */
-  // No mouse to tilt with, so tilting the phone moves the foil instead (when the browser allows it).
+  // No mouse to tilt with, so tilting the phone moves the shine instead (when the browser allows it).
   if (touch && !reduce && "DeviceOrientationEvent" in window) {
     const cards = [...document.querySelectorAll(".tcard")];
     addEventListener("deviceorientation", e => {
