@@ -176,7 +176,7 @@ const GIMMICKS = {
       const flip = () => card.classList.toggle("flipped");
       card.addEventListener("click", e => {
         if (e.target.closest(".fc-flip")) { flip(); return; }
-        if (e.target.closest("a, button")) return;
+        if (e.target.closest("a, button, .tc-contact")) return;
         flip();
       });
       card.style.cursor = "pointer";

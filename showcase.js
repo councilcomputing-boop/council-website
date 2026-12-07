@@ -403,7 +403,7 @@
       if (/build|do you do|services|make|what do/.test(s)) return "Custom web apps, dashboards, automations, and mobile apps that work on any phone. If your team does it by hand or in a spreadsheet, we can probably build something better.";
       if (/joke|funny/.test(s)) return "Why do programmers prefer dark mode? Because light attracts bugs. I have been told this joke is my best one. I have also been told that is not a compliment.";
       if (/who|founder|team|hayes|cooper/.test(s)) return "Council Computing is two founders. Hayes McNeill builds the apps. Cooper Stephens runs the business and talks with clients. Their trading cards are a little further down the page.";
-      if (/contact|phone|call|email|talk to/.test(s)) return "The quickest way is the quote form. A human replies within one business day. You can also call (405) 696-9330, or reach Cooper at (405) 868-7726. [[quote]]";
+      if (/contact|phone|call|email|talk to/.test(s)) return "The quickest way is the quote form. A human replies within one business day. You can also reach Hayes at (405) 696-9330 or hmcneill@councilcomputing.com, and Cooper at (405) 868-7726 or cooperstephens@councilcomputing.com. [[quote]]";
       if (/^(hi|hello|hey|yo|sup)\b/.test(s)) return "Hello. I'm HAL. Ask me what we build, how pricing works, or for a joke I'm unreasonably proud of.";
       return "My link to the mothership is down, so I'm running on my backup answers right now. Ask me about what we build or pricing, or send the quote form and a human will reply within one business day. [[quote]]";
     }
@@ -466,6 +466,18 @@
       cards.forEach(c => { c.style.setProperty("--mx", x + "%"); c.style.setProperty("--my", y + "%"); });
     });
   }
+
+  /* ─────────────── "Work with ..." on the card backs ─────────────── */
+  // Opens that founder's phone and email under the button.
+  document.querySelectorAll(".tc-work").forEach(btn => {
+    const box = $(btn.getAttribute("aria-controls"));
+    if (!box) return;
+    btn.addEventListener("click", () => {
+      const open = box.hidden;
+      box.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+      if (open) box.querySelector("a").focus({ preventScroll: true });
+    });
+  });
 
   /* ─────────────── Ctrl K menu additions ─────────────── */
   if (window.CC_CMDS) {
