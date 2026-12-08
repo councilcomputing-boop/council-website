@@ -784,3 +784,150 @@
     );
   }
 })();
+
+/* ---------- The red button at the bottom: a black hole eats the whole website ---------- */
+(function () {
+  const btn = document.getElementById("end-btn"), note = document.getElementById("end-note");
+  if (!btn) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "LINK", "META", "TEMPLATE", "BR"]);
+  const LEAF = new Set(["IMG", "CANVAS", "svg", "SVG", "VIDEO", "BUTTON", "INPUT", "TEXTAREA", "SELECT", "P", "H1", "H2", "H3", "H4", "PRE", "IFRAME"]);
+  const BIG_AREA = 70000, BIG_H = 320;   // bigger than this gets broken into its children
+  let busy = false, times = 0;
+
+  // Break the page into chunks. Big containers are "opened": their children fly first, then the empty shell follows.
+  function plan(root, cx, cy) {
+    const items = [], opened = [];
+    (function walk(el, depth) {
+      for (const c of el.children) {
+        if (SKIP.has(c.tagName) || c.hidden || c.id === "pal" || c.classList.contains("bh-canvas")) continue;
+        const cs = getComputedStyle(c);
+        if (cs.display === "none" || cs.visibility === "hidden") continue;
+        const r = c.getBoundingClientRect();
+        const tiny = r.width < 2 || r.height < 2;
+        const big = r.width * r.height > BIG_AREA || r.height > BIG_H;
+        if ((big || tiny) && c.children.length && !LEAF.has(c.tagName) && depth < 12) {
+          const start = items.length;
+          walk(c, depth + 1);
+          if (!tiny) { opened.push({ el: c, overflow: c.style.overflow }); c.style.overflow = "visible"; items.push({ el: c, r, shell: true, kids: [start, items.length] }); }
+        } else if (!tiny) items.push({ el: c, r });
+      }
+    })(root, 0);
+    let maxD = 1;
+    items.forEach(it => { it.dx = cx - (it.r.left + it.r.width / 2); it.dy = cy - (it.r.top + it.r.height / 2); it.d = Math.hypot(it.dx, it.dy); maxD = Math.max(maxD, it.d); });
+    let end = 0;
+    items.forEach((it, i) => {
+      it.dur = 850 + Math.random() * 550;
+      it.delay = 700 + Math.pow(it.d / maxD, .75) * 3200 + Math.random() * 300;
+      if (it.shell) { // wait until most of its children are gone
+        for (let k = it.kids[0]; k < it.kids[1]; k++) it.delay = Math.max(it.delay, items[k].delay + items[k].dur * .7);
+        it.dur = 1100;
+      }
+      end = Math.max(end, it.delay + it.dur);
+    });
+    return { items, opened, end };
+  }
+
+  function frames(it) {
+    const { dx, dy } = it, len = Math.hypot(dx, dy) || 1, px = -dy / len, py = dx / len;
+    const s = (Math.random() < .5 ? -1 : 1) * Math.min(len * .25, 260), spin = (Math.random() - .5) * 720;
+    const t = (f, sw, rot, sc) => `translate(${dx * f + px * s * sw}px,${dy * f + py * s * sw}px) rotate(${rot}deg) scale(${sc})`;
+    return [
+      { transform: "translate(0px,0px) rotate(0deg) scale(1)", opacity: 1 },
+      { transform: t(.35, 1, spin * .3, .85), opacity: 1, offset: .45 },
+      { transform: t(.8, .5, spin * .7, .35), opacity: 1, offset: .8 },
+      { transform: t(1, 0, spin, 0), opacity: 0 }
+    ];
+  }
+
+  function boom() {
+    if (busy) return;
+    busy = true; times++;
+    const html = document.documentElement, b0 = btn.getBoundingClientRect();
+    html.classList.add("bh-lock");
+    const W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2;
+    const cv = document.createElement("canvas"); cv.className = "bh-canvas";
+    const dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr;
+    const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    document.body.appendChild(cv);
+    note.textContent = "oh no.";
+
+    const P = reduce ? { items: [], opened: [], end: 600 } : plan(document.body, cx, cy);
+    const anims = P.items.map(it => {
+      const kf = frames(it); it.kf = kf;
+      return it.el.animate(kf, { duration: it.dur, delay: it.delay, easing: "cubic-bezier(.55,0,.9,.5)", fill: "both" });
+    });
+    setTimeout(() => html.classList.add("bh-void"), 900);
+
+    const R = Math.min(W, H) * .13, t0 = performance.now(), sx = b0.left + b0.width / 2, sy = b0.top + b0.height / 2;
+    const dust = Array.from({ length: 220 }, () => ({ a: Math.random() * 6.283, r: R * (1.2 + Math.random() * 3.5), s: .4 + Math.random() * 1.6, c: ["#ff7a3d", "#ffc857", "#8f6bff", "#5aa0ff", "#fff"][Math.random() * 5 | 0] }));
+    let phase = "hole", tp = t0, oopsAt = 0;
+
+    function drawHole(x, y, r, now, glow) {
+      if (r < .5) return;
+      const halo = g.createRadialGradient(x, y, r * .8, x, y, r * 4.2);
+      halo.addColorStop(0, `rgba(255,140,60,${.55 * glow})`); halo.addColorStop(.35, `rgba(140,80,255,${.25 * glow})`); halo.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = halo; g.beginPath(); g.arc(x, y, r * 4.2, 0, 6.283); g.fill();
+      for (const d of dust) { // accretion disc
+        d.a += d.s * .02 * (R * 2.5 / d.r); d.r -= d.s * .6; if (d.r < r * 1.05) d.r = r * (2.5 + Math.random() * 2.2);
+        const k = r / R;
+        g.fillStyle = d.c; g.globalAlpha = Math.min(1, (d.r * k - r) / (r * .6)) * glow;
+        g.fillRect(x + Math.cos(d.a) * d.r * k, y + Math.sin(d.a) * d.r * k * .42, 2.2, 2.2);
+      }
+      g.globalAlpha = 1;
+      g.strokeStyle = `rgba(255,220,170,${.9 * glow})`; g.lineWidth = Math.max(2, r * .06);
+      g.beginPath(); g.arc(x, y, r * 1.04, 0, 6.283); g.stroke();
+      g.fillStyle = "#000"; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
+    }
+
+    function tick(now) {
+      g.clearRect(0, 0, W, H);
+      const age = now - t0;
+      if (phase === "hole") {
+        const m = Math.min(1, age / 1100), e = 1 - Math.pow(1 - m, 3);
+        const x = sx + (cx - sx) * e, y = sy + (cy - sy) * e, r = R * Math.min(1, age / 1300) * (1 + Math.sin(now / 160) * .03);
+        const jit = age > 700 ? 2.5 : 0;
+        drawHole(x + (Math.random() - .5) * jit, y + (Math.random() - .5) * jit, r, now, 1);
+        if (age > P.end + 250) { phase = "collapse"; tp = now; }
+      } else if (phase === "collapse") {
+        const k = Math.min(1, (now - tp) / 500);
+        drawHole(cx, cy, R * (1 - k * k), now, 1 + k);
+        if (k >= 1) {
+          phase = "oops"; oopsAt = now;
+          const f = document.createElement("div"); f.className = "bh-flash"; document.body.appendChild(f);
+          f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: "ease-out" }).onfinish = () => f.remove();
+        }
+      } else if (phase === "oops") {
+        const k = Math.min(1, (now - oopsAt) / 400);
+        g.globalAlpha = k; g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+        g.font = `800 ${Math.round(Math.min(W * .2, 150))}px "Bricolage Grotesque", system-ui, sans-serif`;
+        g.fillText("oops.", cx, cy - 20);
+        g.font = `500 ${W < 500 ? 14 : 17}px "JetBrains Mono", ui-monospace, monospace`; g.fillStyle = "#b9b4c8";
+        g.fillText("You deleted the whole website." + (times > 1 ? ` (${times} times)` : ""), cx, cy + Math.min(W * .12, 80));
+        g.globalAlpha = 1;
+        if (now - oopsAt > 2600) { rebuild(); return; }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function rebuild() {
+      html.classList.remove("bh-void");
+      cv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: "forwards" });
+      let last = 0;
+      P.items.forEach((it, i) => {
+        anims[i].cancel();
+        const delay = it.shell ? Math.random() * 200 : 250 + Math.random() * 900, dur = 600 + Math.random() * 400;
+        last = Math.max(last, delay + dur);
+        it.el.animate([...it.kf].reverse().map(({ offset, ...f }) => f), { duration: dur, delay, easing: "cubic-bezier(.1,.6,.3,1)", fill: "backwards" });
+      });
+      setTimeout(() => {
+        P.opened.forEach(o => { o.el.style.overflow = o.overflow; });
+        cv.remove(); html.classList.remove("bh-lock"); busy = false;
+        note.textContent = times === 1 ? "We rebuilt it. Please don't do that again." : `Rebuilt ${times} times now. The button wins.`;
+      }, last + 100);
+    }
+    requestAnimationFrame(tick);
+  }
+  btn.addEventListener("click", boom);
+  window.CC_ENDBTN = { busy: () => busy, times: () => times };
+})();
