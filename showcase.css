@@ -40,6 +40,13 @@ html.sc-fade, html.sc-fade * { transition: background-color .5s ease, border-col
 .swarm { position: relative; height: clamp(210px, 25vw, 330px); border-bottom: 1px solid var(--line); overflow: hidden;
   background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--line-2) 70%, transparent) 1px, transparent 0) 0 0 / 22px 22px, linear-gradient(180deg, var(--bg-2), var(--bg)); }
 .swarm canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: pan-y; }
+/* Red button aftermath: the band goes dark while the black hole is open, and the page shakes */
+.swarm::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, #120a22, #030308 70%); opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.swarm.sc-void::before { opacity: 1; }
+.swarm.sc-void .swarm-count { color: #f5c26b; background: rgba(0, 0, 0, .6); }
+body.sc-quake main { animation: sc-quake .1s steps(2) infinite; }
+@keyframes sc-quake { 0% { transform: translate(2px, -1px); } 50% { transform: translate(-3px, 2px); } 100% { transform: translate(1px, 1px); } }
+@media (prefers-reduced-motion: reduce) { body.sc-quake main { animation: none; } }
 .swarm-ui { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); pointer-events: none; }
 .swarm-count { font-family: var(--mono); font-size: 12px; color: var(--muted); background: color-mix(in srgb, var(--bg) 80%, transparent); padding: 3px 8px; border-radius: 6px; }
