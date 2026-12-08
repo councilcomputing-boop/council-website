@@ -260,12 +260,12 @@ section.sec > .wrap { padding-block: clamp(60px, 8vw, 110px); }
 
 /* Process */
 .track { position: relative; height: 2px; background: var(--line-2); margin: 10px 0 34px; border-radius: 2px; overflow: hidden; }
-.track::after { content: ""; position: absolute; top: 0; left: 0; width: 160px; height: 2px; background: linear-gradient(90deg, transparent, var(--coral), var(--gold)); animation: packet 6s linear infinite; }
+.track::after { content: ""; position: absolute; top: 0; left: 0; width: 160px; height: 2px; background: linear-gradient(90deg, transparent, var(--coral), var(--gold)); animation: packet 9s linear infinite; }
 @keyframes packet { from { left: -160px; } to { left: 100%; } }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.step { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 12px; align-content: start; min-width: 0; animation: glow 6s linear infinite; }
-.step:nth-child(2) { animation-delay: 2s; } .step:nth-child(3) { animation-delay: 4s; }
-@keyframes glow { 0%, 100% { border-color: var(--line); } 8%, 20% { border-color: var(--coral); } 32% { border-color: var(--line); } }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 12px; align-content: start; min-width: 0; animation: glow 9s linear infinite; }
+.step:nth-child(2) { animation-delay: 3s; } .step:nth-child(3) { animation-delay: 6s; }
+@keyframes glow { 0%, 100% { border-color: var(--line); } 3%, 26% { border-color: var(--coral); } 33% { border-color: var(--line); } }
 .step .n { font-family: var(--mono); font-size: 13px; color: var(--coral); }
 .step h3 { font-size: 20px; font-weight: 700; }
 .step p { color: var(--muted); }
@@ -351,8 +351,8 @@ h1, h2 { letter-spacing: -0.035em; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 </style>
-<link rel="stylesheet" href="gimmicks.css?v=20261207">
-<link rel="stylesheet" href="showcase.css?v=20261207">
+<link rel="stylesheet" href="gimmicks.css?v=20261207b">
+<link rel="stylesheet" href="showcase.css?v=20261207b">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1134,7 +1134,7 @@ h1, h2 { letter-spacing: -0.035em; }
   });
 })();
 </script>
-<script src="gimmicks.js?v=20261207"></script>
-<script src="showcase.js?v=20261207"></script>
+<script src="gimmicks.js?v=20261207b"></script>
+<script src="showcase.js?v=20261207b"></script>
 </body>
 </html>

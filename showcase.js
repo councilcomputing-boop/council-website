@@ -468,63 +468,138 @@
   }
 
   /* ─────────────── How it works: the stick figure ─────────────── */
-  // He hops from step to step in time with the step highlight (the CSS "glow" animation, 6 s,
-  // one step every 2 s): answers the phone on 1, types on 2, hands over a gift on 3, then takes
-  // a big leap back to 1.
+  // He hops from step to step in time with the step highlight (the CSS "glow" animation: 9 s,
+  // one step every 3 s). On 1 his phone rings and he answers it, on 2 he types, on 3 he hands
+  // over a gift, then he backflips back to 1. He breathes, blinks and talks the whole time.
   (function stickFigure() {
     const steps = document.querySelector(".steps");
     const cards = steps ? [...steps.querySelectorAll(".step")] : [];
     if (cards.length !== 3) return;
     steps.classList.add("has-stick");
+    const CYCLE = 9000, SLOT = 3000, CROUCH = 180;
     const fig = document.createElement("div");
     fig.className = "stick"; fig.setAttribute("aria-hidden", "true");
-    fig.innerHTML = '<svg viewBox="-40 -116 80 120" width="80" height="120">' +
-      '<text class="sk-say" x="0" y="-100"></text>' +
-      '<g class="sk-props">' +
-      '<g class="p-phone"><rect x="8" y="-90" width="7" height="13" rx="2"/><path d="M19 -92 q5 6 0 12 M23 -96 q9 10 0 20"/></g>' +
+    fig.innerHTML = '<svg viewBox="-50 -132 100 138" width="100" height="138">' +
+      '<ellipse class="sk-shadow" cx="0" cy="1" rx="13" ry="3"/>' +
+      '<g class="sk-dust"><circle r="3"/><circle r="3"/><circle r="2"/><circle r="2"/></g>' +
+      '<g class="sk-all">' +
+      '<polyline class="l2"/><polyline class="l1"/>' +
+      '<g class="sk-up">' +
       '<g class="p-laptop"><path class="lid" d="M12 -46 l4 -16 h18 l-4 16 z"/><rect class="base" x="6" y="-47" width="28" height="3.5" rx="1.5"/></g>' +
-      '<g class="p-gift"><rect x="13" y="-66" width="20" height="16" rx="2"/><path d="M23 -66 v16 M13 -58 h20 M23 -66 q-7 -8 -9 -2 q2 3 9 2 q7 -8 9 -2 q-2 3 -9 2"/></g>' +
-      "</g>" +
-      '<polyline class="a2"/><polyline class="l2"/><polyline class="body" points="0,-71 0,-38"/><polyline class="l1"/><polyline class="a1"/>' +
-      '<circle class="sk-head" cx="0" cy="-80" r="9"/></svg>';
+      '<g class="p-gift"><rect x="-10" y="-8" width="20" height="16" rx="2"/><path d="M0 -8 v16 M-10 0 h20 M0 -8 q-7 -8 -9 -2 q2 3 9 2 q7 -8 9 -2 q-2 3 -9 2"/></g>' +
+      '<polyline class="a2"/><polyline class="body"/><polyline class="a1"/>' +
+      '<g class="p-phone"><rect x="-3.5" y="-6.5" width="7" height="13" rx="2"/><path class="ring" d="M6 -8 q5 6 0 12 M10 -12 q9 10 0 20"/></g>' +
+      '<circle class="sk-head" cx="0" cy="-80" r="9"/><ellipse class="eye e1" rx="1.4" ry="1.8"/><ellipse class="eye e2" rx="1.4" ry="1.8"/><path class="mouth"/>' +
+      "</g></g>" +
+      '<g class="sk-code"><text>{ }</text><text>&lt;/&gt;</text><text>;</text></g>' +
+      '<g class="sk-stars"><path d="M0 -5 L1.4 -1.4 5 0 1.4 1.4 0 5 -1.4 1.4 -5 0 -1.4 -1.4Z"/><path d="M0 -5 L1.4 -1.4 5 0 1.4 1.4 0 5 -1.4 1.4 -5 0 -1.4 -1.4Z"/><path d="M0 -5 L1.4 -1.4 5 0 1.4 1.4 0 5 -1.4 1.4 -5 0 -1.4 -1.4Z"/></g>' +
+      '<text class="sk-say" x="0" y="-112"></text></svg>';
     steps.appendChild(fig);
-    const part = c => fig.querySelector("." + c);
-    const P = { a1: part("a1"), a2: part("a2"), l1: part("l1"), l2: part("l2"), say: fig.querySelector(".sk-say") };
-    const pts = a => a.map(p => p.map(n => n.toFixed(1)).join(",")).join(" ");
-    const STAND = (f = 0) => ({ l1: [[0, -38], [5, -19], [7, 0 - f]], l2: [[0, -38], [-5, -19], [-7, 0]] });
-    const POSES = {
-      phone: t => ({ a1: [[0, -64], [10, -60], [11, -80]], a2: [[0, -64], [-8, -52], [-11, -40]], ...STAND(Math.max(0, Math.sin(t / 90)) * 3), say: "hello?" }),
-      build: t => { const k = Math.sin(t / 55) * 2.5; return { a1: [[0, -64], [9, -54], [20, -50 + k]], a2: [[0, -64], [6, -52], [14, -50 - k]], ...STAND(), say: "clack clack" }; },
-      gift: t => { const b = Math.sin(t / 160) * 2; return { a1: [[0, -64], [9, -58], [14, -57 + b]], a2: [[0, -64], [8, -52], [14, -52 + b]], ...STAND(), say: "ta-da!" }; },
-      jump: () => ({ a1: [[0, -64], [8, -74], [12, -88]], a2: [[0, -64], [-8, -74], [-12, -88]], l1: [[0, -38], [9, -27], [4, -14]], l2: [[0, -38], [-6, -28], [-9, -17]], say: "" }),
-    };
-    const ACTS = ["phone", "build", "gift"];
-    const spot = c => [c.offsetLeft + c.offsetWidth / 2, c.offsetTop + c.offsetHeight - 18];
-    function draw(pose, t, x, y, face, squash) {
-      const p = POSES[pose](t);
-      fig.dataset.pose = pose;
-      ["a1", "a2", "l1", "l2"].forEach(k => P[k].setAttribute("points", pts(p[k])));
-      if (P.say.textContent !== p.say) P.say.textContent = p.say;
-      fig.style.transform = `translate(${x - 40}px, ${y - 116}px) scale(${face}, ${squash})`;
-      fig.style.transformOrigin = "50% 100%";
+    const q = s => fig.querySelector(s);
+    const el = { a1: q(".a1"), a2: q(".a2"), l1: q(".l1"), l2: q(".l2"), body: q(".body"), all: q(".sk-all"), up: q(".sk-up"),
+      phone: q(".p-phone"), ring: q(".ring"), laptop: q(".p-laptop"), gift: q(".p-gift"), e1: q(".e1"), e2: q(".e2"), mouth: q(".mouth"),
+      say: q(".sk-say"), shadow: q(".sk-shadow"), dust: [...fig.querySelectorAll(".sk-dust circle")], code: [...fig.querySelectorAll(".sk-code text")],
+      stars: [...fig.querySelectorAll(".sk-stars path")] };
+    const pts = a => a.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+    const S = [0, -64];
+    const LEGS = (tap = 0) => ({ l1: [[0, -38], [5, -19], [7, -tap]], l2: [[0, -38], [-5, -19], [-7, 0]] });
+    const BENT = { l1: [[0, -38], [8, -22], [6, 0]], l2: [[0, -38], [-4, -22], [-7, 0]] };
+    const MOUTH = { smile: "M1.5 -76 q3 3 6 0", open: "M2 -76.5 q2.5 4.5 5 0 q-2.5 -1.5 -5 0", o: "M3.2 -75.5 a1.6 1.8 0 1 0 0.01 0" };
+
+    // What he is doing at moment u (ms since landing) on box i
+    function act(i, u, now) {
+      const talk = Math.sin(now / 70) > 0 ? "open" : "smile";
+      if (i === 0) {
+        if (u < 900) {
+          const look = Math.sin(u / 110) * 2.2;
+          return { a1: [S, [6, -52], [9, -42]], a2: [S, [-7, -52], [-10, -40]], ...LEGS(), phone: [10, -40, 0], ringing: true, eyes: look, mouth: "o", say: "ring ring!" };
+        }
+        return { a1: [S, [11, -62], [9, -78]], a2: [S, [-8, -52], [-11, -40]], ...LEGS(Math.max(0, Math.sin(now / 95)) * 3),
+          phone: [10, -80, -15], eyes: 1, mouth: u < 2100 ? talk : "smile", say: u < 1500 ? "hello?" : "on it!" };
+      }
+      if (i === 1) {
+        const k = Math.sin(now / 55) * 2.5;
+        return { a1: [S, [9, -54], [20, -50 + k]], a2: [S, [6, -52], [14, -50 - k]], ...LEGS(), laptop: true, code: true, eyes: 2,
+          mouth: "smile", say: u < 1300 ? "clack clack" : "almost...", bob: 1.6 };
+      }
+      const out = Math.min(1, Math.max(0, (u - 350) / 300));
+      const hop = u > 950 && u < 1450 ? Math.sin(Math.PI * (u - 950) / 500) * 12 : 0;
+      return { a1: [S, [8 + 2 * out, -58], [12 + 6 * out, -57]], a2: [S, [7 + 2 * out, -52], [12 + 6 * out, -53]], ...(hop ? BENT : LEGS()),
+        gift: [22 + 6 * out, -58], stars: u > 600, eyes: 2, mouth: u > 600 ? "open" : "smile", say: u > 600 ? "ta-da!" : "", hop };
     }
+    const CROUCHED = { a1: [S, [-6, -56], [-12, -48]], a2: [S, [-7, -54], [-13, -46]], ...BENT, eyes: 2, mouth: "smile", say: "" };
+    const AIR = p => ({ a1: [S, [8, -74 + p * 6], [15, -86 + p * 10]], a2: [S, [-7, -74], [-12, -86]], l1: [[0, -38], [9, -27], [4, -14]], l2: [[0, -38], [-6, -28], [-10, -18]], eyes: 2, mouth: "open", say: "" });
+
+    function draw(pose, now, x, y, face, squash, rot, extras = {}) {
+      ["a1", "a2", "l1", "l2"].forEach(k => el[k].setAttribute("points", pts(pose[k])));
+      el.body.setAttribute("points", "0,-71 0,-38");
+      const bob = Math.sin(now / 260) * (pose.bob || .8);
+      el.up.setAttribute("transform", `translate(0 ${bob.toFixed(2)})`);
+      el.all.setAttribute("transform", `rotate(${rot.toFixed(1)} 0 -55) scale(1 ${squash.toFixed(3)})`);
+      // props
+      el.phone.style.display = pose.phone ? "" : "none";
+      if (pose.phone) el.phone.setAttribute("transform", `translate(${pose.phone[0]} ${pose.phone[1]}) rotate(${pose.phone[2]})`);
+      el.ring.style.display = pose.ringing ? "" : "none";
+      el.laptop.style.display = pose.laptop ? "" : "none";
+      el.gift.style.display = pose.gift ? "" : "none";
+      if (pose.gift) el.gift.setAttribute("transform", `translate(${pose.gift[0]} ${pose.gift[1]})`);
+      // face: eyes look ahead (or around), blink every few seconds
+      const blink = now % 3400 < 120;
+      const ex = pose.eyes || 0;
+      el.e1.setAttribute("cx", 1.5 + ex); el.e2.setAttribute("cx", 5.5 + ex);
+      [el.e1, el.e2].forEach(e => { e.setAttribute("cy", -82); e.setAttribute("ry", blink ? .35 : 1.8); });
+      el.mouth.setAttribute("d", MOUTH[pose.mouth || "smile"]);
+      // speech, never mirrored
+      if (el.say.textContent !== (pose.say || "")) el.say.textContent = pose.say || "";
+      el.say.setAttribute("transform", face < 0 ? "scale(-1 1)" : "");
+      // typing sparks
+      el.code.forEach((t, k) => {
+        if (!pose.code) { t.style.display = "none"; return; }
+        const c = ((now + k * 330) % 1000) / 1000;
+        t.style.display = ""; t.setAttribute("x", 18 + k * 7 - c * 4); t.setAttribute("y", -62 - c * 26); t.style.opacity = (1 - c).toFixed(2);
+      });
+      // gift sparkles
+      el.stars.forEach((s, k) => {
+        if (!pose.stars) { s.style.display = "none"; return; }
+        const c = ((now + k * 260) % 800) / 800, sc = Math.sin(c * Math.PI);
+        s.style.display = ""; s.setAttribute("transform", `translate(${[20, 40, 34][k]} ${[-78, -70, -46][k]}) scale(${(sc * 1.3).toFixed(2)}) rotate(${(c * 90).toFixed(0)})`);
+      });
+      // landing dust and shadow
+      const dust = extras.dust ?? -1;
+      el.dust.forEach((d, k) => {
+        if (dust < 0) { d.style.display = "none"; return; }
+        const dir = k % 2 ? 1 : -1, spread = 6 + dust * (k < 2 ? 18 : 12);
+        d.style.display = ""; d.setAttribute("cx", dir * spread); d.setAttribute("cy", -2 - dust * (k < 2 ? 4 : 7)); d.style.opacity = (1 - dust).toFixed(2);
+      });
+      el.shadow.style.opacity = extras.air ? 0 : .5;
+      fig.style.transform = `translate(${(x - 50).toFixed(1)}px, ${(y - 132).toFixed(1)}px) scale(${face}, 1)`;
+    }
+
+    const spot = c => [c.offsetLeft + c.offsetWidth / 2, c.offsetTop + c.offsetHeight - 18];
     const glow = cards[0].getAnimations ? cards[0].getAnimations().find(a => a.animationName === "glow") : null;
-    if (reduce || !glow) { const [x, y] = spot(cards[0]); draw("phone", 0, x, y, 1, 1); return; }
+    if (reduce || !glow) { const [x, y] = spot(cards[0]); draw(act(0, 1200, 0), 0, x, y, 1, 1, 0); return; }
+
     let visible = false;
     new IntersectionObserver(es => { const was = visible; visible = es[0].isIntersecting; if (visible && !was) requestAnimationFrame(frame); }).observe(steps);
     function frame() {
       if (!visible) return;
-      const now = document.timeline.currentTime, t = ((now - (glow.startTime || 0)) % 6000 + 6000) % 6000;
-      const i = Math.floor(t / 2000), local = t % 2000, JUMP = 520, LEAVE = 2000 - JUMP;
+      const now = document.timeline.currentTime, t = ((now - (glow.startTime || 0)) % CYCLE + CYCLE) % CYCLE;
+      const i = Math.floor(t / SLOT), local = t % SLOT;
+      const JUMP = i === 2 ? 900 : 700, LEAVE = SLOT - JUMP;
       const from = spot(cards[i]);
-      if (local < LEAVE) {
-        const land = Math.min(1, local / 140), squash = 1 - .14 * (1 - land) * (local < 140 ? 1 : 0);
-        draw(ACTS[i], now, from[0], from[1], 1, squash);
+      if (local < LEAVE - CROUCH) {
+        const pose = act(i, local, now);
+        const land = local < 220 ? 1 - .16 * (1 - local / 220) : 1;
+        draw(pose, now, from[0], from[1] - (pose.hop || 0), 1, land, 0, { dust: local < 420 ? local / 420 : -1 });
+      } else if (local < LEAVE) {
+        const c = (local - (LEAVE - CROUCH)) / CROUCH;
+        draw(CROUCHED, now, from[0], from[1], 1, 1 - .14 * Math.sin(c * Math.PI / 2), 0);
       } else {
         const to = spot(cards[(i + 1) % 3]), p = (local - LEAVE) / JUMP;
-        const h = i === 2 ? 170 : 90, e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        const h = i === 2 ? 190 : 95, e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         const x = from[0] + (to[0] - from[0]) * e, y = from[1] + (to[1] - from[1]) * p - 4 * h * p * (1 - p);
-        draw("jump", now, x, y, to[0] < from[0] ? -1 : 1, 1);
+        const flip = i === 2 ? -360 * e : 0; // backflip on the big leap home
+        draw(AIR(p), now, x, y, to[0] < from[0] ? -1 : 1, 1 + .08 * Math.sin(p * Math.PI), flip, { air: true });
       }
       requestAnimationFrame(frame);
     }

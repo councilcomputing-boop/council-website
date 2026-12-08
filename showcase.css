@@ -66,16 +66,20 @@ html.sc-fade, html.sc-fade * { transition: background-color .5s ease, border-col
 
 /* ── How it works: a stick figure hops from step to step ── */
 .steps.has-stick { position: relative; }
-.steps.has-stick .step { padding-bottom: 136px; }
-.stick { position: absolute; left: 0; top: 0; width: 80px; height: 120px; pointer-events: none; z-index: 2; will-change: transform; }
+.steps.has-stick .step { padding-bottom: 150px; }
+.stick { position: absolute; left: 0; top: 0; width: 100px; height: 138px; pointer-events: none; z-index: 2; will-change: transform; transform-origin: 50% 100%; }
 .stick svg { display: block; overflow: visible; }
 .stick polyline { fill: none; stroke: var(--text); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 .sk-head { fill: var(--panel); stroke: var(--text); stroke-width: 3.2; }
+.stick .eye { fill: var(--text); }
+.stick .mouth { fill: var(--panel); stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; }
+.sk-shadow { fill: color-mix(in srgb, var(--text) 18%, transparent); transition: opacity .15s; }
+.sk-dust circle { fill: var(--line-2); }
 .sk-say { font: 600 11px var(--mono); fill: var(--coral); text-anchor: middle; }
-.sk-props > g { display: none; }
-.stick[data-pose="phone"] .p-phone, .stick[data-pose="build"] .p-laptop, .stick[data-pose="gift"] .p-gift { display: inline; }
+.sk-code text { font: 700 10px var(--mono); fill: var(--coral); }
+.sk-stars path { fill: var(--gold); }
 .p-phone rect { fill: var(--coral); }
-.p-phone path { fill: none; stroke: var(--sky); stroke-width: 2; stroke-linecap: round; animation: blink .45s steps(1) infinite; }
+.p-phone .ring { fill: none; stroke: var(--sky); stroke-width: 2; stroke-linecap: round; animation: blink .35s steps(1) infinite; }
 .p-laptop .lid { fill: var(--coral); }
 .p-laptop .base { fill: var(--text); }
 .p-gift rect { fill: var(--gold); }
