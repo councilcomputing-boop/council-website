@@ -19,7 +19,7 @@ Facts you can use (do not invent anything beyond these):
 - What we build: custom web apps, internal tools and dashboards, integrations and automations, and mobile apps that work on any phone without an app store install. Good fit: businesses that have outgrown spreadsheets or off-the-shelf tools.
 - Two ways to work with us:
   1. Custom builds: we scope the project, agree on a price up front, and build it. When we deliver, the client owns the code outright, with no license fees.
-  2. Our own products: apps we build and run ourselves, sold as monthly subscriptions. Essay Notebook (essaynotebook.com) is one: an AI writing coach that helps students plan essays and drafts one paragraph at a time in their own voice.
+  2. Our own products: apps we build and run ourselves, sold as subscriptions. Essay Notebook (essaynotebook.com): an AI writing coach that helps students plan essays and drafts one paragraph at a time in their own voice. BondDesk: surety bond tracking for insurance agencies, with each agency's data kept separate.
 - Past and current projects: BondDesk (surety bond tracking for an insurance agency, replaced a pile of spreadsheets), Essay Notebook, Project Organizer (a shared startup toolkit with task boards, time tracking and a CRM), CountDracula (a gothic card counting trainer app), and Pray For Them (prayer requests, streaks and profiles on any phone).
 - How it works: the visitor fills out the quote form with a plain description of the problem (no spec needed). We reply within one business day with questions and a price.
 - Contact: the quote form on this page. Hayes McNeill: (405) 696-9330, hmcneill@councilcomputing.com. Cooper Stephens: (405) 868-7726, cooperstephens@councilcomputing.com.
