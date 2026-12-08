@@ -585,7 +585,7 @@
       if (!visible) return;
       const now = document.timeline.currentTime, t = ((now - (glow.startTime || 0)) % CYCLE + CYCLE) % CYCLE;
       const i = Math.floor(t / SLOT), local = t % SLOT;
-      const JUMP = i === 2 ? 900 : 700, LEAVE = SLOT - JUMP;
+      const JUMP = i === 0 ? 700 : 850, LEAVE = SLOT - JUMP;
       const from = spot(cards[i]);
       if (local < LEAVE - CROUCH) {
         const pose = act(i, local, now);
@@ -596,9 +596,10 @@
         draw(CROUCHED, now, from[0], from[1], 1, 1 - .14 * Math.sin(c * Math.PI / 2), 0);
       } else {
         const to = spot(cards[(i + 1) % 3]), p = (local - LEAVE) / JUMP;
-        const h = i === 2 ? 190 : 95, e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        const h = i === 2 ? 190 : i === 1 ? 135 : 95, e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         const x = from[0] + (to[0] - from[0]) * e, y = from[1] + (to[1] - from[1]) * p - 4 * h * p * (1 - p);
-        const flip = i === 2 ? -360 * e : 0; // backflip on the big leap home
+        // front flip from 2 to 3, backflip on the big leap home
+        const flip = i === 1 ? 360 * e : i === 2 ? -360 * e : 0;
         draw(AIR(p), now, x, y, to[0] < from[0] ? -1 : 1, 1 + .08 * Math.sin(p * Math.PI), flip, { air: true });
       }
       requestAnimationFrame(frame);
