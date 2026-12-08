@@ -467,6 +467,69 @@
     });
   }
 
+  /* ─────────────── How it works: the stick figure ─────────────── */
+  // He hops from step to step in time with the step highlight (the CSS "glow" animation, 6 s,
+  // one step every 2 s): answers the phone on 1, types on 2, hands over a gift on 3, then takes
+  // a big leap back to 1.
+  (function stickFigure() {
+    const steps = document.querySelector(".steps");
+    const cards = steps ? [...steps.querySelectorAll(".step")] : [];
+    if (cards.length !== 3) return;
+    steps.classList.add("has-stick");
+    const fig = document.createElement("div");
+    fig.className = "stick"; fig.setAttribute("aria-hidden", "true");
+    fig.innerHTML = '<svg viewBox="-40 -116 80 120" width="80" height="120">' +
+      '<text class="sk-say" x="0" y="-100"></text>' +
+      '<g class="sk-props">' +
+      '<g class="p-phone"><rect x="8" y="-90" width="7" height="13" rx="2"/><path d="M19 -92 q5 6 0 12 M23 -96 q9 10 0 20"/></g>' +
+      '<g class="p-laptop"><path class="lid" d="M12 -46 l4 -16 h18 l-4 16 z"/><rect class="base" x="6" y="-47" width="28" height="3.5" rx="1.5"/></g>' +
+      '<g class="p-gift"><rect x="13" y="-66" width="20" height="16" rx="2"/><path d="M23 -66 v16 M13 -58 h20 M23 -66 q-7 -8 -9 -2 q2 3 9 2 q7 -8 9 -2 q-2 3 -9 2"/></g>' +
+      "</g>" +
+      '<polyline class="a2"/><polyline class="l2"/><polyline class="body" points="0,-71 0,-38"/><polyline class="l1"/><polyline class="a1"/>' +
+      '<circle class="sk-head" cx="0" cy="-80" r="9"/></svg>';
+    steps.appendChild(fig);
+    const part = c => fig.querySelector("." + c);
+    const P = { a1: part("a1"), a2: part("a2"), l1: part("l1"), l2: part("l2"), say: fig.querySelector(".sk-say") };
+    const pts = a => a.map(p => p.map(n => n.toFixed(1)).join(",")).join(" ");
+    const STAND = (f = 0) => ({ l1: [[0, -38], [5, -19], [7, 0 - f]], l2: [[0, -38], [-5, -19], [-7, 0]] });
+    const POSES = {
+      phone: t => ({ a1: [[0, -64], [10, -60], [11, -80]], a2: [[0, -64], [-8, -52], [-11, -40]], ...STAND(Math.max(0, Math.sin(t / 90)) * 3), say: "hello?" }),
+      build: t => { const k = Math.sin(t / 55) * 2.5; return { a1: [[0, -64], [9, -54], [20, -50 + k]], a2: [[0, -64], [6, -52], [14, -50 - k]], ...STAND(), say: "clack clack" }; },
+      gift: t => { const b = Math.sin(t / 160) * 2; return { a1: [[0, -64], [9, -58], [14, -57 + b]], a2: [[0, -64], [8, -52], [14, -52 + b]], ...STAND(), say: "ta-da!" }; },
+      jump: () => ({ a1: [[0, -64], [8, -74], [12, -88]], a2: [[0, -64], [-8, -74], [-12, -88]], l1: [[0, -38], [9, -27], [4, -14]], l2: [[0, -38], [-6, -28], [-9, -17]], say: "" }),
+    };
+    const ACTS = ["phone", "build", "gift"];
+    const spot = c => [c.offsetLeft + c.offsetWidth / 2, c.offsetTop + c.offsetHeight - 18];
+    function draw(pose, t, x, y, face, squash) {
+      const p = POSES[pose](t);
+      fig.dataset.pose = pose;
+      ["a1", "a2", "l1", "l2"].forEach(k => P[k].setAttribute("points", pts(p[k])));
+      if (P.say.textContent !== p.say) P.say.textContent = p.say;
+      fig.style.transform = `translate(${x - 40}px, ${y - 116}px) scale(${face}, ${squash})`;
+      fig.style.transformOrigin = "50% 100%";
+    }
+    const glow = cards[0].getAnimations ? cards[0].getAnimations().find(a => a.animationName === "glow") : null;
+    if (reduce || !glow) { const [x, y] = spot(cards[0]); draw("phone", 0, x, y, 1, 1); return; }
+    let visible = false;
+    new IntersectionObserver(es => { const was = visible; visible = es[0].isIntersecting; if (visible && !was) requestAnimationFrame(frame); }).observe(steps);
+    function frame() {
+      if (!visible) return;
+      const now = document.timeline.currentTime, t = ((now - (glow.startTime || 0)) % 6000 + 6000) % 6000;
+      const i = Math.floor(t / 2000), local = t % 2000, JUMP = 520, LEAVE = 2000 - JUMP;
+      const from = spot(cards[i]);
+      if (local < LEAVE) {
+        const land = Math.min(1, local / 140), squash = 1 - .14 * (1 - land) * (local < 140 ? 1 : 0);
+        draw(ACTS[i], now, from[0], from[1], 1, squash);
+      } else {
+        const to = spot(cards[(i + 1) % 3]), p = (local - LEAVE) / JUMP;
+        const h = i === 2 ? 170 : 90, e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        const x = from[0] + (to[0] - from[0]) * e, y = from[1] + (to[1] - from[1]) * p - 4 * h * p * (1 - p);
+        draw("jump", now, x, y, to[0] < from[0] ? -1 : 1, 1);
+      }
+      requestAnimationFrame(frame);
+    }
+  })();
+
   /* ─────────────── "Work with ..." on the card backs ─────────────── */
   // Opens that founder's phone and email under the button.
   document.querySelectorAll(".tc-work").forEach(btn => {
