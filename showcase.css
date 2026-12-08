@@ -226,21 +226,21 @@ body.sc-quake main { animation: sc-quake .1s steps(2) infinite; }
 }
 
 /* ---------- End of page: the red button that deletes the website ---------- */
-.end-zone { text-align: center; padding: 72px 16px 56px; display: grid; justify-items: center; gap: 10px; }
-.end-kicker { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
-.end-ring { width: 168px; height: 168px; border-radius: 50%; display: grid; place-items: center; position: relative;
-  background: repeating-conic-gradient(#111 0 15deg, var(--gold) 15deg 30deg); box-shadow: 0 10px 30px rgba(0,0,0,.18); }
-.end-ring::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: #1a1a1f; }
-.end-btn { position: relative; width: 112px; height: 112px; border-radius: 50%; border: 0; cursor: pointer;
+.end-zone { text-align: right; padding: 40px 28px 22px; display: grid; justify-items: end; gap: 4px; }
+.end-kicker { margin: 0 0 6px; color: var(--muted); font-size: 12px; }
+.end-ring { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; position: relative;
+  background: repeating-conic-gradient(#111 0 15deg, var(--gold) 15deg 30deg); box-shadow: 0 5px 14px rgba(0,0,0,.18); }
+.end-ring::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #1a1a1f; }
+.end-btn { position: relative; width: 50px; height: 50px; border-radius: 50%; border: 0; cursor: pointer;
   background: radial-gradient(circle at 38% 30%, #ff8a80 0 8%, #f0302a 30%, #b3120d 75%, #7a0906);
-  box-shadow: 0 9px 0 #5c0705, 0 14px 22px rgba(0,0,0,.45), inset 0 -6px 12px rgba(0,0,0,.3);
-  transform: translateY(-6px); transition: transform .08s, box-shadow .08s; animation: end-pulse 2.4s ease-in-out infinite; }
+  box-shadow: 0 5px 0 #5c0705, 0 8px 12px rgba(0,0,0,.45), inset 0 -4px 8px rgba(0,0,0,.3);
+  transform: translateY(-3px); transition: transform .08s, box-shadow .08s; animation: end-pulse 2.4s ease-in-out infinite; }
 .end-btn:hover { filter: brightness(1.08); }
-.end-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #5c0705, 0 4px 8px rgba(0,0,0,.4), inset 0 -4px 10px rgba(0,0,0,.35); }
+.end-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #5c0705, 0 2px 5px rgba(0,0,0,.4), inset 0 -3px 7px rgba(0,0,0,.35); }
 .end-btn:focus-visible { outline: 3px solid var(--coral); outline-offset: 6px; }
-.end-label { margin: 10px 0 0; font: 800 15px/1 var(--mono); letter-spacing: .2em; color: var(--red); }
-.end-note { margin: 0; color: var(--muted); font-size: 14px; min-height: 1.4em; }
-@keyframes end-pulse { 50% { box-shadow: 0 9px 0 #5c0705, 0 14px 34px rgba(240,48,42,.55), inset 0 -6px 12px rgba(0,0,0,.3); } }
+.end-label { margin: 6px 0 0; font: 800 10px/1 var(--mono); letter-spacing: .2em; color: var(--red); }
+.end-note { margin: 0; color: var(--muted); font-size: 11px; min-height: 1.4em; }
+@keyframes end-pulse { 50% { box-shadow: 0 5px 0 #5c0705, 0 8px 20px rgba(240,48,42,.55), inset 0 -4px 8px rgba(0,0,0,.3); } }
 html.bh-void, html.bh-void body { background: #05030a !important; transition: background-color 1.6s ease; }
 html.bh-lock { overflow: hidden; }
 .bh-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2147483000; pointer-events: none; }
