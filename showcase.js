@@ -73,8 +73,6 @@
     let W = 0, H = 0, dpr = 1, N = 200;
     let cursors = [], blocks = [], frame = null, word = null, wordA = 0, frameA = 0, late = null;
     let t0 = 0, phase = "build", clicks = 0, ripples = [], bubbles = [];
-    // The red button that shows up at the end, and the black hole it makes
-    let btn = null, btnAt = Infinity, hole = null, debris = [], destroyed = 0;
     let mouse = { x: -1e4, y: -1e4, on: false };
     let visible = true, running = false, sprites = [], col = {};
 
@@ -176,139 +174,8 @@
       });
       late = { x: -60, y: H * .3, vx: 0, vy: 0, tx: 0, ty: 0, c: 4, s: 1, mode: "waiting", press: 0 };
       wordA = 0; frameA = 0; clicks = 0; ripples = []; bubbles = []; phase = "build"; word = null;
-      btn = null; btnAt = Infinity; hole = null; debris = [];
-      band.classList.remove("sc-void"); document.body.classList.remove("sc-quake"); cv.style.cursor = "";
       t0 = performance.now();
-      countEl.textContent = destroyed ? "Rebuilding the universe (attempt " + (destroyed + 1) + ")..." : N + " cursors on the job";
-    }
-
-    /* ── The red button ── */
-    function placeButton(now) {
-      // Somewhere in the empty space beside the wordmark, or above/below it when there is no room
-      const r = Math.max(16, Math.min(24, H * .075));
-      g.font = "800 " + Math.round(word.size) + "px " + cssVar("display");
-      const textW = Math.max(...word.lines.map(l => g.measureText(l).width));
-      const margin = (W - textW) / 2, top = word.top - word.size * .55, bottom = word.top + (word.lines.length - 1) * word.lh + word.size * .55;
-      let x, y;
-      if (margin > 2 * r + 46) { x = Math.random() < .5 ? margin / 2 : W - margin / 2; y = H * (.35 + Math.random() * .3); }
-      else {
-        x = W * (.2 + Math.random() * .6);
-        y = H - 46 - bottom > 2 * r + 24 ? (bottom + H - 46) / 2 + 8 : top > 2 * r + 30 ? top / 2 + 10 : r + 34;
-      }
-      btn = { x, y, r, born: now };
-      // A few nervous cursors gather to guard it
-      cursors.slice().sort((a, b) => ((a.x - btn.x) ** 2 + (a.y - btn.y) ** 2) - ((b.x - btn.x) ** 2 + (b.y - btn.y) ** 2))
-        .slice(0, 7).forEach((c, i) => { c.mode = "guard"; c.ang = i / 7 * Math.PI * 2; c.rad = btn.r + 18 + (i % 2) * 10; });
-      countEl.textContent = N + " cursors on the job · please do not press the red button";
-    }
-    function drawButton(now) {
-      const { x, y, r } = btn, pop = Math.min(1, (now - btn.born) / 350), pulse = 1 + Math.sin(now / 180) * .04, s = r * pop * pulse;
-      g.save();
-      // hazard ring
-      g.translate(x, y); g.rotate(now / 1400);
-      g.setLineDash([6, 5]); g.lineWidth = 3; g.strokeStyle = "#F5B400"; g.beginPath(); g.arc(0, 0, s + 9, 0, 7); g.stroke(); g.setLineDash([]);
-      g.rotate(-now / 1400);
-      // base and dome
-      g.fillStyle = "#2A2F3A"; g.beginPath(); g.arc(0, 3, s + 3, 0, 7); g.fill();
-      const dome = g.createRadialGradient(-s * .35, -s * .4, s * .1, 0, 0, s);
-      dome.addColorStop(0, "#FF8A80"); dome.addColorStop(.45, "#E5251B"); dome.addColorStop(1, "#8E0E08");
-      g.fillStyle = dome; g.beginPath(); g.arc(0, 0, s, 0, 7); g.fill();
-      g.fillStyle = "rgba(255,255,255,.55)"; g.beginPath(); g.ellipse(-s * .3, -s * .38, s * .32, s * .16, -.5, 0, 7); g.fill();
-      // label
-      g.globalAlpha = pop; g.font = "700 11px " + cssVar("mono"); g.textAlign = "center"; g.fillStyle = col.text;
-      g.fillText("DO NOT PRESS", 0, -s - 16);
-      g.restore();
-    }
-    const onButton = (x, y) => btn && (x - btn.x) ** 2 + (y - btn.y) ** 2 <= (btn.r + 8) ** 2;
-
-    /* ── The black hole: everything spirals in and gets eaten, then it all gets rebuilt ── */
-    function startHole(now) {
-      hole = { x: btn.x, y: btn.y, t0: now, r: 4, eaten: 0, total: 0 };
-      btn = null; phase = "hole"; destroyed++;
-      // The letters break into pieces so they can be sucked in too
-      debris = wordTargets().map(([x, y]) => ({ x, y, vx: 0, vy: 0, c: [col.coral, col.violet, col.sky][Math.random() * 3 | 0] }));
-      wordA = 0;
-      cursors.forEach(c => { c.mode = "hole"; c.vx += (Math.random() - .5) * 2; c.vy += (Math.random() - .5) * 2; });
-      if (late.mode !== "waiting") late.mode = "hole";
-      hole.total = cursors.length + debris.length;
-      band.classList.add("sc-void"); document.body.classList.add("sc-quake");
-      setTimeout(() => document.body.classList.remove("sc-quake"), 2400);
-      countEl.textContent = "uh oh.";
-      ripples.push({ x: hole.x, y: hole.y, r: 10, a: .9 });
-    }
-    // Pulls one thing toward the hole. Returns false once it has been swallowed.
-    function pull(o, now) {
-      const dx = hole.x - o.x, dy = hole.y - o.y, d = Math.sqrt(dx * dx + dy * dy) + .01;
-      // The pull keeps getting stronger and the swirl fades, so nothing can settle into an orbit
-      const age = (now - hole.t0) / 1000, ramp = Math.min(1, age / .7);
-      const f = (.3 + 300 / (d + 30)) * ramp * .35 * (1 + age * .9), swirl = .9 * Math.max(.12, 1 - age / 2.2);
-      o.vx = (o.vx + dx / d * f - dy / d * f * swirl) * .955;
-      o.vy = (o.vy + dy / d * f + dx / d * f * swirl) * .955;
-      const sp = Math.hypot(o.vx, o.vy), MAX = 16;
-      if (sp > MAX) { o.vx *= MAX / sp; o.vy *= MAX / sp; }
-      // Swallowed if any part of this frame's move passes through the hole (fast things can't skip over it)
-      const x0 = o.x, y0 = o.y;
-      o.x += o.vx; o.y += o.vy;
-      const sx = o.x - x0, sy = o.y - y0, len2 = sx * sx + sy * sy || 1;
-      const k = Math.max(0, Math.min(1, ((hole.x - x0) * sx + (hole.y - y0) * sy) / len2));
-      const near = Math.hypot(x0 + sx * k - hole.x, y0 + sy * k - hole.y);
-      return near > hole.r * .85;
-    }
-    function drawHole(now) {
-      const { x, y } = hole, r = hole.r, spin = now / 260;
-      g.save(); g.translate(x, y);
-      // accretion disk
-      for (let k = 0; k < 3; k++) {
-        const gr = g.createRadialGradient(0, 0, r * .8, 0, 0, r * (2.8 + k * .6));
-        gr.addColorStop(0, ["rgba(255,170,60,.95)", "rgba(255,80,120,.7)", "rgba(140,90,255,.5)"][k]); gr.addColorStop(1, "rgba(0,0,0,0)");
-        g.fillStyle = gr; g.beginPath(); g.ellipse(0, 0, r * (2.8 + k * .6), r * (1.1 + k * .25), spin * (k % 2 ? -1 : 1) * .15 + k, 0, 7); g.fill();
-      }
-      // swirling streaks
-      g.lineWidth = 2; g.lineCap = "round";
-      for (let k = 0; k < 10; k++) {
-        const a = spin + k * .63, rad = r * (1.3 + (k % 4) * .35);
-        g.strokeStyle = `hsla(${25 + k * 22}, 100%, 65%, .8)`; g.beginPath(); g.arc(0, 0, rad, a, a + .9); g.stroke();
-      }
-      // the hole itself, with a bright edge
-      g.fillStyle = "#000"; g.shadowColor = "rgba(255,160,80,.9)"; g.shadowBlur = r * .8;
-      g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
-      g.restore();
-    }
-    function stepHole(now) {
-      const age = (now - hole.t0) / 1000;
-      if (phase === "hole") {
-        hole.r = Math.min(Math.max(26, H * .12), 4 + age * 55);
-        drawHole(now);
-        debris = debris.filter(o => { const alive = pull(o, now); if (!alive) hole.eaten++; return alive; });
-        g.globalAlpha = 1;
-        for (const o of debris) { g.fillStyle = o.c; g.fillRect(o.x, o.y, 3, 3); }
-        const before = cursors.length;
-        cursors = cursors.filter(c => {
-          if (!pull(c, now)) return false;
-          const d = Math.hypot(hole.x - c.x, hole.y - c.y), s0 = c.s; c.s = s0 * Math.min(1, d / 70); drawCursor(c); c.s = s0; return true;
-        });
-        hole.eaten += before - cursors.length;
-        if (late.mode === "hole" && !pull(late, now)) late.mode = "eaten";
-        if (late.mode === "hole") drawCursor(late);
-        countEl.textContent = "uh oh. " + hole.eaten.toLocaleString("en-US") + " things swallowed";
-        if ((!debris.length && !cursors.length) || age > 6) { phase = "boom"; hole.boomT = now; }
-      } else if (phase === "boom") {
-        // it collapses, then a flash
-        const b = (now - hole.boomT) / 1000;
-        hole.r = Math.max(0, hole.r * (1 - b * 2.2));
-        if (hole.r > .5) drawHole(now);
-        const fr = b * W * .9, fa = Math.max(0, 1 - b * 1.4);
-        g.globalAlpha = fa; g.strokeStyle = "#fff"; g.lineWidth = 6; g.beginPath(); g.arc(hole.x, hole.y, fr, 0, 7); g.stroke();
-        g.globalAlpha = fa * .35; g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
-        if (b > .9) { phase = "oops"; hole.oopsT = now; band.classList.remove("sc-void"); countEl.textContent = "You destroyed the universe. (" + destroyed + (destroyed === 1 ? " time" : " times") + ")"; }
-      } else if (phase === "oops") {
-        const o = (now - hole.oopsT) / 1000;
-        g.globalAlpha = Math.min(1, o * 3) * (o > 1.6 ? Math.max(0, 1 - (o - 1.6) * 3) : 1);
-        g.font = "800 " + Math.round(H * .22) + "px " + cssVar("display"); g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = col.text;
-        g.fillText("oops.", W / 2, H / 2);
-        g.globalAlpha = 1;
-        if (o > 2) reset(); // the cursors come back and build it all again
-      }
+      countEl.textContent = N + " cursors on the job";
     }
 
     function rr(x, y, w, h, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); }
@@ -377,20 +244,12 @@
       if (!visible) { running = false; return; }
       const t = (now - t0) / 1000;
       g.clearRect(0, 0, W, H);
-      if (phase === "hole" || phase === "boom" || phase === "oops") {
-        stepHole(now);
-        ripples = ripples.filter(r => r.a > 0.02);
-        for (const r of ripples) { r.r += 3; r.a *= .93; g.beginPath(); g.arc(r.x, r.y, r.r, 0, 7); g.strokeStyle = "#fff"; g.globalAlpha = r.a; g.lineWidth = 2; g.stroke(); g.globalAlpha = 1; }
-        requestAnimationFrame(step);
-        return;
-      }
 
       // Phase timeline
       const T2 = .35 + (blocks.length - 1) * .26 + 1.5, T3 = T2 + 3.4, T4 = T3 + 1.3;
       if (phase === "build" && t > T2) startText();
       if (phase === "text" && t > T3) { phase = "click"; cursors.forEach(c => { c.press = 1; }); for (let i = 0; i < 14; i++) { const c = cursors[Math.random() * cursors.length | 0]; ripples.push({ x: c.x, y: c.y, r: 2, a: .6 }); } }
-      if (phase === "click" && t > T4) { phase = "idle"; cursors.forEach(c => { c.mode = "wander"; c.next = 0; c.s = .72 + Math.random() * .3; }); late.mode = "wander"; countEl.textContent = N + " cursors on the job · click anywhere to put them to work"; btnAt = t + 2.5; }
-      if (phase === "idle" && !btn && t > btnAt) placeButton(now);
+      if (phase === "click" && t > T4) { phase = "idle"; cursors.forEach(c => { c.mode = "wander"; c.next = 0; c.s = .72 + Math.random() * .3; }); late.mode = "wander"; countEl.textContent = N + " cursors on the job · click anywhere to put them to work"; }
 
       // Browser frame and blocks
       frameA = phase === "build" ? Math.min(1, t / .4) : Math.max(0, frameA - .03);
@@ -430,11 +289,6 @@
             if (d2 < R2) { c.tx = mouse.x + Math.cos(c.ang + t * .8) * c.rad; c.ty = mouse.y + Math.sin(c.ang + t * .8) * c.rad; k = .03; damp = .84; c.next = now + 1200; }
           }
         } else if (c.mode === "rush") { k = .05; damp = .8; if (Math.abs(c.tx - c.x) + Math.abs(c.ty - c.y) < 8 && now > c.next) { c.press = 1; c.mode = "wander"; c.next = now + 800; } }
-        else if (c.mode === "guard" && btn) {
-          // Nervous laps around the red button
-          const a = c.ang + now / 700 + Math.sin(now / 130 + c.ang * 3) * .15;
-          c.tx = btn.x + Math.cos(a) * c.rad; c.ty = btn.y + Math.sin(a) * c.rad * .8; k = .06; damp = .78;
-        }
         c.vx = (c.vx + (c.tx - c.x) * k) * damp; c.vy = (c.vy + (c.ty - c.y) * k) * damp;
         c.x += c.vx; c.y += c.vy;
       }
@@ -454,12 +308,6 @@
       for (const c of cursors) { if (c.press > 0) c.press = Math.max(0, c.press - .08); drawCursor(c); }
       if (late.mode !== "waiting") { if (late.press > 0) late.press = Math.max(0, late.press - .08); drawCursor(late); }
       if (late.mode === "running" || (late.mode === "arrived" && t - late.arrivedT < 1.4)) bubble(late.x, late.y, late.mode === "running" ? "wait for me!" : "sorry, wrong tab");
-      if (btn) {
-        drawButton(now);
-        // One of the guards begs you not to
-        const guard = cursors.find(c => c.mode === "guard");
-        if (guard && mouse.on && Math.hypot(mouse.x - btn.x, mouse.y - btn.y) < 110) bubble(guard.x, guard.y, "don't.");
-      }
 
       // Click ripples
       ripples = ripples.filter(r => r.a > 0.02);
@@ -483,7 +331,6 @@
     cv.addEventListener("pointerdown", e => {
       if (reduce || phase !== "idle") return;
       const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      if (onButton(x, y)) { startHole(performance.now()); return; }
       const near = cursors.slice().sort((a, b) => ((a.x - x) ** 2 + (a.y - y) ** 2) - ((b.x - x) ** 2 + (b.y - y) ** 2)).slice(0, 36);
       near.forEach((c, i) => { const a = i * 2.4, rad = 6 + i * 1.3; c.mode = "rush"; c.tx = x + Math.cos(a) * rad; c.ty = y + Math.sin(a) * rad; c.next = performance.now() + 150; });
       ripples.push({ x, y, r: 4, a: .7 });
@@ -492,7 +339,6 @@
     });
     cv.addEventListener("pointermove", e => {
       const r = cv.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top, on: true };
-      cv.style.cursor = phase === "idle" && onButton(mouse.x, mouse.y) ? "pointer" : "";
     });
     cv.addEventListener("pointerleave", () => { mouse.on = false; });
     $("swarm-replay").addEventListener("click", () => { replay(); band.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" }); });
@@ -506,7 +352,7 @@
       lastW = w;
     }).observe(band);
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (reduce) { drawStill(); $("swarm-replay").hidden = true; } else { reset(); ready = true; start(); } });
-    return { replay, peek: () => ({ phase, btn: btn && { x: btn.x, y: btn.y } }) };
+    return { replay, peek: () => ({ phase }) };
   })();
   window.CC_SWARM = swarm;
 
